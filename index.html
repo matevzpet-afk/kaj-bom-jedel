@@ -5,148 +5,98 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#22211d">
+<meta name="theme-color" content="#fbf9f4">
 <meta name="apple-mobile-web-app-title" content="Kaj bom jedel">
 <title>Kaj bom jedel danes?</title>
 <link rel="icon" href="ikona.png"><link rel="apple-touch-icon" href="ikona.png"><link rel="manifest" href="manifest.json">
 <style>
-:root{--papir:#fbf9f4;--crnilo:#1b1a17;--siva:#5d584e;--linija:#ddd6c8;--zlato:#8a6c38;--zlatos:#c9ad79;--temno:#22211d;--senca:#f3eee2;--serif:"Didot","Bodoni 72","Playfair Display",Georgia,serif}
+:root{--papir:#fbf9f4;--crnilo:#1b1a17;--siva:#5d584e;--linija:#ddd6c8;--zlato:#846631;--temno:#22211d;--senca:#f3eee2;--serif:"Didot","Bodoni 72","Playfair Display",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--papir);color:var(--crnilo);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;padding-bottom:110px}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0}
-a{color:var(--zlato)}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--papir);color:var(--crnilo);font:17px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
 :focus-visible{outline:2px solid var(--zlato);outline-offset:3px}
-.w{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
-header{background:var(--temno);color:#f3efe6;padding:44px 0 40px}
-h1{font:400 clamp(38px,8vw,68px)/1.04 var(--serif)}
-h1 em{color:var(--zlatos)}
-header p{margin-top:14px;max-width:34em;color:#ddd6c6}
-nav{display:flex;gap:22px;margin-top:24px;flex-wrap:wrap}
-nav a{color:#f3efe6;text-decoration:none;border-bottom:1px solid var(--zlatos);padding:6px 0;font-size:15px}
-h2{font:400 clamp(27px,5vw,38px)/1.15 var(--serif)}
-section{padding:44px 0 0}
-#izbira{padding-top:12px}
-fieldset{border:0;margin-top:26px}
-legend{font-weight:600;margin-bottom:10px}
-.cipi{display:flex;flex-wrap:wrap;gap:8px}
-.cip{border:1px solid #b9b09d;border-radius:99px;padding:10px 17px;min-height:44px;background:#fff}
-.cip[aria-pressed=true]{background:var(--temno);color:#fff;border-color:var(--temno)}
-@media(hover:hover){.cip:hover{border-color:var(--crnilo)}}
-.vrsta{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:34px;padding-bottom:12px;border-bottom:1px solid var(--crnilo)}
-.gumb{background:var(--zlato);color:#fff;border-radius:99px;padding:11px 20px;min-height:44px;font-weight:600}
-.skup{margin-top:28px}
-.skup>h3{font-weight:600;font-size:17px;margin-bottom:12px}
-.skup>h3 span{font-weight:400;color:var(--siva)}
-.mreza{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.k{scroll-margin-top:14px;background:#fff;border:1px solid var(--linija);border-radius:10px;padding:18px;display:flex;flex-direction:column}
-.k h4{font:400 22px/1.2 var(--serif)}
-.k p{margin-top:8px;font-size:15px;color:#3f3b34}
-.k .st{margin-top:12px;font-size:15px;font-variant-numeric:tabular-nums}
-.k .st b{font-size:17px}
-.k .li{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;flex:1;align-content:flex-start}
-.k .li a{font-size:15px;padding:6px 0;text-underline-offset:3px}
-.k button{margin-top:12px;border:1px solid var(--crnilo);border-radius:99px;min-height:44px;padding:9px 16px;font-weight:600;font-size:15px}
-.k button.ok{background:var(--senca);border-color:var(--senca)}
-.k.izbran{border:2px solid var(--zlato);background:#fffdf7}
-.prazno{padding:20px 0;color:var(--siva)}
-.dva{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px;margin-top:20px}
-.b{background:var(--senca);border-radius:10px;padding:18px}
-.b h3{font:400 21px/1.2 var(--serif);margin-bottom:6px}
-.b p{font-size:15px}
-dt{font-weight:600;font-size:14px;margin-top:10px;color:var(--zlato)}dd{font-size:15px}
-.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:20px}
-.kg{display:flex;justify-content:space-between;align-items:center;gap:12px}.ks{display:flex;flex-direction:column}.ks>button{margin-top:auto;align-self:flex-start}.ks .men{background:var(--zlato);border-color:var(--zlato);color:#fff;flex:none}
-.ks ul{list-style:none;margin:8px 0 12px}.ks li{border-bottom:1px solid var(--linija);font-size:15px}.ks li a{display:inline-block;padding:10px 0;text-underline-offset:3px}.ks button{border:1px solid var(--crnilo);border-radius:99px;min-height:44px;padding:9px 18px;font-weight:600;font-size:15px}
-h3.pod{font-weight:600;font-size:17px;margin:32px 0 6px}
-.sez{list-style:none;columns:2;column-gap:36px;margin-top:8px}
-.sez li{break-inside:avoid;border-bottom:1px solid var(--linija)}
-.sez label,.sez .r{display:flex;gap:12px;align-items:center;min-height:48px;padding:7px 0;font-size:15px}
-.sez input{width:20px;height:20px;accent-color:var(--zlato);flex:none}
-.sez .r{justify-content:space-between}.sez .r span{color:var(--siva);white-space:nowrap;font-size:14px}
-@media(max-width:680px){.sez{columns:1}}
-.opomba{margin-top:36px;font-size:14px;color:var(--siva);max-width:62em}
-#dan{position:fixed;left:0;right:0;bottom:0;background:var(--temno);color:#f3efe6;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
-#dan .w{display:flex;gap:14px;align-items:center}
-.m{flex:1;white-space:nowrap;font-size:clamp(12px,3.5vw,14px);font-variant-numeric:tabular-nums;min-width:0}
-.m i{display:block;height:5px;border-radius:9px;background:#4a4740;margin-top:5px;overflow:hidden}
-.m i:after{content:"";display:block;height:100%;width:var(--d,0%);background:var(--zlatos);transition:width .3s}
-#odpri{border:1px solid #8c8677;border-radius:99px;padding:8px 16px;min-height:44px;white-space:nowrap}
-dialog{margin:auto;border:0;border-radius:14px;padding:24px;width:min(460px,calc(100vw - 32px));max-height:80vh;color:var(--crnilo);background:var(--papir)}
-dialog::backdrop{background:rgba(20,19,16,.6)}
-dialog li{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--linija);min-height:50px;font-size:15px}
-dialog li button{min-width:44px;min-height:44px;text-decoration:underline;font-size:14px}
-dialog .dno{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-dialog .dno button{border:1px solid var(--crnilo);border-radius:99px;padding:10px 18px;min-height:44px}
-/* zaprt prepogljiv telefon in nizki zasloni */
-@media(max-width:480px){.cipi{gap:7px}.cip{padding:9px 14px;font-size:15px}fieldset{margin-top:20px}legend{margin-bottom:8px}}
-@media(max-height:700px) and (max-width:899px){header{padding:24px 0 20px}header p{margin-top:8px}nav{margin-top:10px}h1{font-size:36px}section{padding-top:32px}#izbira{padding-top:4px}}
-@media(max-height:450px){header p{display:none}#dan{padding:5px 0 calc(5px + env(safe-area-inset-bottom))}body{padding-bottom:72px}}
-/* odprt telefon ležeče in večji zasloni: izbira levo, obroki desno, pregib v vmesnem prostoru */
-@media(min-width:900px){
-#izbira{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.lev{position:sticky;top:0;max-height:calc(100svh - 70px);overflow:auto;padding:4px 4px 16px;margin:0 -4px}
-.des{min-width:0}.des .vrsta{margin-top:18px}
-}
-@media(min-width:900px) and (max-height:700px){header{padding:26px 0 22px}h1{font-size:46px}nav{margin-top:12px}.lev .cip{padding:8px 14px;font-size:15px}.lev fieldset{margin-top:16px}}
-@media(min-width:1100px){#izbira{grid-template-columns:330px 1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+h1:focus{outline:0}
+[hidden]{display:none!important}
+.z{max-width:900px;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+h1{font:400 clamp(38px,9vw,60px)/1.05 var(--serif)}
+/* kje si */
+#kje{display:flex;background:var(--senca);border-radius:99px;padding:4px;margin-bottom:22px}
+#kje button{flex:1;min-height:44px;border-radius:99px;font-size:15px;color:var(--siva)}
+#kje button[aria-pressed=true]{background:#fff;color:var(--crnilo);font-weight:600;box-shadow:0 1px 4px #0002}
+/* kaj ti paše */
+#pase{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px;max-height:560px}
+#pase button{border-radius:18px;padding:14px 16px;text-align:left;min-height:88px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--b)}
+#pase b{font:400 clamp(21px,5.6vw,27px)/1.1 var(--serif)}
+#pase span{font-size:14px;margin-top:4px;color:#3f3b33}
+.vel{width:100%;min-height:58px;border-radius:99px;background:var(--temno);color:#fff;font-weight:600}
+.vel:active,#pase button:active{transform:scale(.98)}
+.mali{display:flex;justify-content:center;gap:26px;margin-top:8px}
+.mali button,.naz{min-height:44px;font-size:15px;color:var(--siva);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--linija)}
+.naz{align-self:flex-start;text-decoration:none}
+/* ideja */
+#karta{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:12px 0 20px}
+.kako{color:var(--zlato);font-weight:600;margin-bottom:8px}
+#karta p.op{margin-top:12px;font-size:18px;color:#3f3b33;max-width:34em}
+.mk{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;border-block:1px solid var(--linija);padding:14px 0}
+.mk div{display:flex;flex-direction:column}
+.mk b{font:400 28px/1.1 var(--serif)}.mk span{font-size:13px;color:var(--siva)}
+.kje h2{font-size:15px;font-weight:600;margin-bottom:9px}
+.po{display:flex;flex-wrap:wrap;gap:8px}
+.po a{display:flex;align-items:center;min-height:44px;padding:8px 17px;border:1px solid #b9b09d;border-radius:99px;background:#fff;text-decoration:none;font-size:15px}
+.ocena{font-size:13px;color:var(--siva);margin-top:7px}
+.spodaj{position:sticky;bottom:0;background:var(--papir);padding:8px 0 calc(4px + env(safe-area-inset-bottom));margin-bottom:-14px}
+.nov{animation:n .28s ease-out}@keyframes n{from{opacity:0;transform:translateY(10px)}}
+/* nakup in kovček */
+.z>p{margin-top:10px;color:#3f3b33}
+.dva{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;margin-top:20px}
+.ks{background:var(--senca);border-radius:18px;padding:18px;display:flex;flex-direction:column}
+.kg{display:flex;justify-content:space-between;align-items:center;gap:12px}.ks h3{font:400 23px/1.2 var(--serif)}
+.ks p{font-size:15px;margin-top:4px}.ks ul{list-style:none;margin:8px 0 12px}.ks li{border-bottom:1px solid var(--linija);font-size:15px}
+.ks li a{display:inline-block;padding:10px 0;text-underline-offset:3px;color:var(--zlato)}
+.ks button{border:1px solid var(--crnilo);border-radius:99px;min-height:44px;padding:9px 18px;font-weight:600;font-size:15px}
+.ks>button{margin-top:auto;align-self:flex-start}.ks .men{background:var(--zlato);border-color:var(--zlato);color:#fff;flex:none}
+#kov{list-style:none;margin-top:16px}#kov li{border-bottom:1px solid var(--linija)}
+#kov label{display:flex;gap:14px;align-items:center;min-height:58px}#kov input{width:22px;height:22px;accent-color:var(--zlato);flex:none}
+@media(min-width:600px){#pase{grid-template-columns:repeat(3,1fr);max-height:440px}}
+@media(max-height:620px){.z{padding-top:calc(10px + env(safe-area-inset-top))}h1{font-size:34px}#kje{margin-bottom:12px}#pase{margin:12px 0 8px;gap:8px}#pase button{min-height:76px;padding:11px 14px}#pase b{font-size:21px}.vel{min-height:50px}.mali{margin-top:0}#karta{gap:15px;padding:4px 0 12px}#karta p.op{font-size:16px;margin-top:8px}}
+/* odprt prepogljiv telefon ležeče: ideja levo, številke in povezave desno */
+@media(min-width:800px){#karta{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.z{max-width:1000px}}
+@media(prefers-reduced-motion:reduce){.nov{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="w">
-<h1>Kaj bom jedel <em>danes?</em></h1>
-<p>Izberi, kje si in kaj ti paše. Dobiš obrok, ki ga sestaviš, naročiš ali samo pogreješ.</p>
-<nav><a href="#hotel">V hotelu</a><a href="#spar">Spar košarice</a><a href="#kovcek">Kovček</a></nav>
-</div></header>
-<main class="w">
-<section id="izbira"><div class="lev">
-<fieldset><legend>Kje si?</legend><div class="cipi" id="kje"></div></fieldset>
-<fieldset><legend>Kaj ti paše?</legend><div class="cipi" id="pase"></div></fieldset>
-<fieldset><legend>Kateri obrok?</legend><div class="cipi" id="obrok"></div></fieldset>
-</div><div class="des"><div class="vrsta"><h2 id="stevec" aria-live="polite"></h2><button class="gumb" id="izberi">Izberi namesto mene</button></div>
-<div id="rez"></div></div>
-</section>
-
-<section id="hotel">
-<h2>Ko si v hotelu</h2>
-<p style="margin-top:8px">Trije trenutki v dnevu. Pri vsakem si zapomni samo, kaj vzameš in kaj pustiš.</p>
-<div class="tri">
-<div class="b"><h3>Zjutraj na bifeju</h3><dl><dt>Vzemi</dt><dd>3 jajca, puranjo šunko ali losos, navaden jogurt, sadje</dd><dt>Pusti</dt><dd>sok, rogljičke, sladke muslije</dd></dl></div>
-<div class="b"><h3>Čez dan na sestankih</h3><dl><dt>Vzemi</dt><dd>meso ali ribo z žara, zelenjavo, eno prilogo; za vmes Huel ali ploščico iz torbe</dd><dt>Pusti</dt><dd>kruh pred jedjo, piškote ob kavi</dd></dl></div>
-<div class="b"><h3>Zvečer</h3><dl><dt>Vzemi</dt><dd>juho in piščanca, omleto ali solato z lososom, tudi iz sobne strežbe</dd><dt>Pusti</dt><dd>minibar, drugo in tretjo pijačo</dd></dl></div>
+<main>
+<div class="z" id="v-">
+<div id="kje" role="group" aria-label="Kje si?"></div>
+<h1 tabindex="-1">Kaj ti paše?</h1>
+<div id="pase"></div>
+<button class="vel" id="vseeno">Vseeno, izberi ti</button>
+<div class="mali"><button data-v="nakup">Nakup za doma</button><button data-v="kovcek">Kovček za pot</button></div>
 </div>
-<h3 class="pod">Poišči v bližini, kjerkoli si</h3>
-<div class="cipi" id="blizu"></div>
-</section>
-
-<section id="kovcek"><h2>V kovčku imej vedno</h2><ul class="sez" id="kov"></ul></section>
-
-<section id="spar"><h2>Spar košarice</h2>
-<p style="margin-top:8px">Vzemi eno ali dve in obroki za nekaj dni so rešeni. Ti kaj ne paše? Pritisni »Druga ideja« in dobiš druge izdelke. Vsak izdelek se odpre v spletni trgovini, seznam pa lahko kopiraš in pošlješ naprej.</p>
+<div class="z" id="v-ideja" hidden>
+<button class="naz" data-v="">‹ Nazaj</button>
+<div id="karta" aria-live="polite"></div>
+<div class="spodaj"><button class="vel" id="druga">Druga ideja</button></div>
+</div>
+<div class="z" id="v-nakup" hidden>
+<button class="naz" data-v="">‹ Nazaj</button>
+<h1 tabindex="-1">Nakup za doma</h1>
+<p>Vzemi eno ali dve košarici iz Spara.</p>
 <div class="dva" id="kos"></div>
-<h3 class="pod">Brez kuhanja: restavracija Interspar</h3>
-<p style="font-size:15px">Piščanec ali puran z žara z zelenjavo, wok ali sestavljena solata.</p>
-<div class="cipi" id="inter" style="margin-top:10px"></div></section>
-
-<p class="opomba">Številke z znakom ~ so ocene, ker jih restavracije ne objavljajo. Pri Perfect Meals, Sparu in Huelu so vzete z njihovih strani decembra 2026; ponudba se lahko spremeni. Perfect Meals: naročilo do nedelje do polnoči, dostava v sredo. Vneseni obroki ostanejo samo v tvojem telefonu.</p>
+</div>
+<div class="z" id="v-kovcek" hidden>
+<button class="naz" data-v="">‹ Nazaj</button>
+<h1 tabindex="-1">Kovček za pot</h1>
+<ul id="kov"></ul>
+</div>
 </main>
-
-<div id="dan"><div class="w">
-<div class="m" id="mk"><span></span><i></i></div><div class="m" id="mp"><span></span><i></i></div>
-<button id="odpri">Moj dan</button></div></div>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Moj dan</h2><ul id="dl" style="margin-top:12px"></ul><div class="dno"><button id="zapri">Zapri</button><button id="pocisti">Začni znova</button></div></dialog>
-
 <script>
 const S=q=>'https://online.spar.si/search?name='+encodeURIComponent(q),SP=i=>'https://online.spar.si/p/izdelek-'+i,
 P=s=>[['Perfect Meals','https://perfectmeals.si/izdelek/'+s+'/']],W=(n,s)=>[n,'https://wolt.com/sl/svn/ljubljana/restaurant/'+s],
 G=q=>['Najdi v bližini','https://www.google.com/maps/search/'+encodeURIComponent(q)],
 HB='https://eu.huel.com/products/huel-black-edition',HR='https://eu.huel.com/products/huel-black-edition-ready-to-drink',HH='https://eu.huel.com/products/hot-and-savoury-meal-packs',HP='https://eu.huel.com/products/huel-bar',HRA='https://eu.huel.com/products/hot-and-savoury-black-edition-ramen';
-const KJE={doma:'Doma',pisarna:'V pisarni',hotel:'V hotelu',pot:'Na poti'},
-PASE={riz:'Riž',skleda:'Skleda',meso:'Meso in krompir',riba:'Riba',testenine:'Testenine',tekoce:'Nekaj tekočega',sladko:'Nekaj sladkega',roka:'To go'},
-OBR={zajtrk:'Zajtrk',glavni:'Kosilo ali večerja',malica:'Malica'};
-// [ime, opis, kcal, beljakovine, ocena?, kje, paše, obrok, način, povezave]
 const A='doma pisarna hotel pot',DP='doma pisarna',DPP='doma pisarna pot';
 const D=[
 // RIŽ in SKLEDE
@@ -247,31 +197,39 @@ const D=[
 ['Huel ploščica','Za torbo, ko ni nič drugega.',210,15,1,A,'roka sladko','malica','p',[['Huel',HP]]],
 ['Dimljeni losos in kumare','80 g lososa, kumara, žlica zrnatega sira.',165,19,0,'doma','riba','malica','s',[['Losos',SP(426910)]]],
 ['Edamame','150 g mladih sojinih zrn, 5 minut v vrelo vodo, sol.',230,21,0,'doma','skleda','malica','s',[['Edamame',SP(608261)]]]
-].map((d,i)=>({i,t:d[0],o:d[1],k:d[2],p:d[3],e:d[4],kje:d[5].split(' '),pase:d[6].split(' '),obr:d[7].split(' '),n:d[8],l:d[9]}));
-const N={s:['Sestavi',''],n:['Naroči','restavracija ali dostava'],p:['Pripravljeno','pogreješ ali samo odpreš']};
-const NS={doma:'',pisarna:'doma pripraviš, v pisarni poješ',hotel:'brez kuhinje',pot:'doma pripraviš, vzameš s sabo v hladilni torbi'};
+].map((d,i)=>({i,t:d[0],o:d[1],k:d[2],p:d[3],e:d[4],kje:d[5].split(' '),obr:d[7].split(' '),n:d[8],l:d[9]}));
+// ime: [ogljikovi hidrati, maščobe, minute, kaj ti paše]
+const M={"Riž s piščancem in zelenjavo":[68,17,15,"th po"],"Praženi riž z jajci":[58,17,15,"th po"],"Goveji trakci z brokolijem in rižem":[70,14,15,"th po"],"Mehiška skleda s puranom":[51,17,20,"po"],"Riž z lososom in edamamom":[67,24,15,"th po"],"Hitra skleda s tuno":[56,14,5,"la ss"],"Piščanec in krompir iz pečice":[58,15,35,"po"],"Goveji zrezek s krompirjem":[52,18,25,"po"],"Puran s krompirjevo solato":[41,15,25,"po la"],"Losos s krompirjem":[51,27,30,"po"],"Kruh s skuto in lososom":[43,11,3,"la ss"],"Testenine s puranom":[62,16,15,"th po"],"Testenine s tuno":[69,9,15,"th ss"],"Testenine s piščancem in špinačo":[59,9,15,"th po"],"Gosta juha s piščancem":[40,12,10,"th la"],"Gost sadni napitek":[58,14,3,"sl"],"Kefir s sirotko":[38,17,1,"sl ss"],"Huel Black in banana":[45,18,1,"sl ss"],"Ledena kava s Huelom":[22,17,2,"sl"],"Ovseni napitek iz šejkerja":[56,7,2,"sl ss"],"Skyr z jagodičevjem":[48,11,2,"sl la"],"Proteinska ovsena kaša":[36,7,5,"sl"],"Skutine palačinke":[37,17,15,"sl"],"Omleta z zelenjavo":[22,19,10,"th la"],"Tortilja v alufoliji: piščanec in sir":[66,16,5,"ss"],"Tortilja v alufoliji: tuna in čičerika":[46,9,5,"ss"],"Tortilja v alufoliji: omleta":[28,17,10,"ss th"],"Škatla brez kuhanja":[28,16,5,"ss la"],"Zajtrk na hotelskem bifeju":[40,29,0,"th po"],"Bifejska skleda":[32,22,0,"sl la"],"Dimljeni losos z bifeja":[25,22,0,"la"],"Biftek na žaru s krompirjem":[53,32,0,"po"],"Goveja tagliata":[47,30,0,"po"],"Piščanec ali puran z žara":[41,15,0,"po la th"],"Telečja pečenka s krompirjem":[64,35,0,"po"],"Piščančji zrezek s šopsko solato":[24,28,0,"la"],"Bela riba z žara":[40,18,0,"la po"],"Losos ali tuna z žara":[42,28,0,"po la"],"Poke z dvojnim mesom":[64,16,0,"la ss"],"Sashimi in riž":[68,12,0,"la"],"Piščanec z rižem in zelenjavo":[66,16,0,"po th"],"Tajski wok ali curry":[66,26,0,"th"],"Burrito bowl":[68,22,0,"po ss"],"Skleda z govedino, rižem in kvinojo":[68,18,0,"po"],"Ramen z dodatnim mesom":[68,24,0,"th"],"Juha in piščanec z žara":[40,22,0,"th la"],"Vietnamska juha phở":[60,12,0,"th la"],"Testenine v restavraciji":[84,22,0,"po"],"Wrap s piščancem z žara":[57,18,0,"ss"],"Sendvič z govedino":[60,22,0,"ss"],"Fitnes piščanec XL":[43,8,0,"th po"],"BBQ piščanec XL":[46,11,0,"th po"],"Piščančji trakci XL":[85,8,0,"th po"],"Curry z gamberi XL":[53,13,0,"th"],"Goveje stegno s krompirjem XL":[36,20,0,"th po"],"Puran na žaru XL":[19,2,0,"th po"],"Piščanec z bučnim pirejem":[19,14,0,"th po"],"Losos z rižem XL":[45,23,0,"th po"],"Losos z ajdovo kašo":[43,26,0,"th po"],"Toskanski piščanec XL":[32,12,0,"th po"],"Puranji bolognese XL":[67,21,0,"th po"],"Goveja tortilja":[55,13,0,"th ss"],"Piščančja tortilja":[58,12,0,"th ss"],"Palačinke s sirotko":[40,10,0,"sl"],"Huel ramen":[28,10,0,"th"],"Huel Hot & Savoury":[46,13,0,"th"],"Huel Black v plastenki":[22,19,0,"sl ss"],"Pečen piščanec iz trgovine":[51,25,0,"po th"],"Narezek z delikatese":[44,18,0,"la ss"],"Trgovinska skleda":[58,14,0,"la ss"],"Suši iz trgovine":[83,12,0,"la ss"],"Solata s piščancem":[28,20,0,"la ss"],"Sendvič s piščancem ali tuno":[64,16,0,"ss"],"Dimljeni losos in kruh":[42,17,0,"la ss"],"Testeninska solata s tuno":[58,22,0,"ss"],"Kefir in proteinska ploščica":[43,24,0,"sl ss"],"Proteinski napitek":[11,3,0,"sl ss"],"Dva lončka skyra":[9,0,0,"sl ss"],"Proteinski puding in jabolko":[33,3,0,"sl"],"Sušeno goveje meso in mandarina":[10,4,0,"ss"],"Huel ploščica":[17,9,0,"sl ss"],"Dimljeni losos in kumare":[2,9,2,"la"],"Edamame":[14,10,5,"la"]};
+const KJE={doma:'Doma',pisarna:'Pisarna',hotel:'Hotel',pot:'Na poti'},
+PASE={th:['Toplo in hitro','Do 15 minut','#f3d9c4'],po:['Pošten obrok','Meso, riba, priloga','#e6d3ac'],la:['Lahko in sveže','Solate, sklede, ribe','#d8e0c4'],sl:['Nekaj sladkega','Tudi za zajtrk','#f0d5d5'],ss:['Za s sabo','Poješ kjerkoli','#d3dfe2'],na:['Naj prinesejo','Dostava','#e3dbe8']};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const shr={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const st={kje:shr.get('kje','doma'),pase:'',obrok:''};
-const danes=()=>new Date().toLocaleDateString('sl');
-let dan=shr.get('dan',null);if(!dan||dan.d!==danes())dan={d:danes(),x:[]};
-function cipi(id,o,vse){const w=$(id);w.replaceChildren();const r=vse?{'':vse,...o}:o;for(const k in r){const b=el('button','cip',r[k]);b.type='button';b.setAttribute('aria-pressed',st[id]===k);b.onclick=()=>{st[id]=k;if(id==='kje')shr.set('kje',k);risi();w.children[Object.keys(r).indexOf(k)].focus()};w.append(b)}}
-const hit=()=>D.filter(d=>d.kje.includes(st.kje)&&(!st.pase||d.pase.includes(st.pase))&&(!st.obrok||d.obr.includes(st.obrok)));
 function povezava(a){const x=el('a','',a[0]);x.href=a[1];x.target='_blank';x.rel='noopener noreferrer';return x}
-function karta(d){const k=el('article','k');k.id='j'+d.i;k.append(el('h4','',d.t),el('p','',d.o));const s=el('div','st'),z=d.e?'~':'';s.append(el('b','',z+d.p+' g'),' beljakovin · '+z+d.k+' kcal');k.append(s);const l=el('div','li');d.l.forEach(a=>l.append(povezava(a)));k.append(l);const b=el('button','','Dodaj v moj dan');b.type='button';b.setAttribute('aria-label','Dodaj v moj dan: '+d.t);b.onclick=()=>{dodaj(d);b.textContent='Dodano';b.classList.add('ok');setTimeout(()=>{b.textContent='Dodaj v moj dan';b.classList.remove('ok')},1500)};k.append(b);return k}
-function obrokov(n){const m=n%100;return m===1?'obrok':m===2?'obroka':m===3||m===4?'obroki':'obrokov'}
-function risi(){cipi('kje',KJE);cipi('pase',PASE,'Vseeno');cipi('obrok',OBR,'Vsi');const h=hit(),r=$('rez');r.replaceChildren();$('stevec').textContent=h.length+' '+obrokov(h.length)+' zate';$('izberi').hidden=!h.length;
-if(!h.length){const p=el('p','prazno','Za to kombinacijo nimam predloga. ');const b=el('button','','Pokaži vse za ta kraj');b.style.textDecoration='underline';b.onclick=()=>{st.pase='';st.obrok='';risi()};p.append(b);r.append(p)}
-for(const n of(st.kje==='doma'?'spn':st.kje==='pisarna'?'pns':st.kje==='hotel'?'nsp':'pns')){const x=h.filter(d=>d.n===n);if(!x.length)continue;const s=el('div','skup'),t=el('h3','',N[n][0]);const pod=n==='s'?NS[st.kje]:N[n][1];if(pod)t.append(el('span','',' · '+pod));const m=el('div','mreza');x.forEach(d=>m.append(karta(d)));s.append(t,m);r.append(s)}}
-let zad=-1;$('izberi').onclick=()=>{let h=hit();if(h.length>1)h=h.filter(d=>d.i!==zad);const d=h[Math.floor(Math.random()*h.length)];zad=d.i;document.querySelectorAll('.izbran').forEach(e=>e.classList.remove('izbran'));const e=$('j'+d.i);e.classList.add('izbran');e.scrollIntoView({block:'center'})};
-const CK=2000,CP=160;
-function dodaj(d){if(dan.d!==danes())dan={d:danes(),x:[]};dan.x.push([d.t,d.k,d.p]);shrani()}
-function shrani(){shr.set('dan',dan);const k=dan.x.reduce((a,x)=>a+x[1],0),p=dan.x.reduce((a,x)=>a+x[2],0);
-$('mp').firstChild.textContent=p+' / '+CP+' g belj.';$('mk').firstChild.textContent=k+' / '+CK+' kcal';
-$('mp').lastChild.style.setProperty('--d',Math.min(100,p/CP*100)+'%');$('mk').lastChild.style.setProperty('--d',Math.min(100,k/CK*100)+'%');
-const l=$('dl');l.replaceChildren();if(!dan.x.length)l.append(el('li','','Danes še ni vnosov. Pri obroku pritisni »Dodaj v moj dan«.'));dan.x.forEach((x,i)=>{const li=el('li');li.append(el('span','',x[0]+' · '+x[2]+' g · '+x[1]+' kcal'));const b=el('button','','Odstrani');b.onclick=()=>{dan.x.splice(i,1);shrani()};li.append(b);l.append(li)})}
-$('odpri').onclick=()=>$('dlg').showModal();$('zapri').onclick=()=>$('dlg').close();$('pocisti').onclick=()=>{dan.x=[];shrani()};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
-[['Poke','poke bowl'],['Žar','grill restaurant'],['Riba','fish restaurant'],['Suši','sushi'],['Zdrava hrana','healthy food'],['Trgovina','supermarket'],['Fitnes','gym']].forEach(a=>{const x=povezava([a[0],G(a[1])[1]]);x.className='cip';x.style.cssText='text-decoration:none;color:inherit';$('blizu').append(x)});
+let kje=shr.get('kje','doma');if(!KJE[kje])kje='doma';
+const zunaj=()=>kje==='hotel'||kje==='pot';
+// v pisarni, hotelu in na poti ni kuhanja
+const izbor=p=>D.filter(d=>{const m=M[d.t];return m&&d.kje.includes(kje)&&(kje==='doma'||d.n!=='s'||m[2]<=5)&&(!p||(p==='na'?d.n==='n':m[3].split(' ').includes(p)))});
+function vrstniRed(p){const x=izbor(p).map(d=>[d,Math.random()]),ura=new Date().getHours();
+const teza=d=>p==='sl'?0:ura>=4&&ura<10?(d.obr.includes('zajtrk')?0:1):(d.obr.includes('glavni')?0:1);
+return x.sort((a,b)=>teza(a[0])-teza(b[0])||a[1]-b[1]).map(a=>a[0])}
+let vrsta=[],mesto=0,zelja='';
+function kako(d){const m=M[d.t][2];if(d.n==='n')return zunaj()?'Naročiš v restavraciji':'Naročiš';if(d.n==='s')return !m?'Vzameš na bifeju':m<=5?'Pripraviš v '+(m===1?'minuti':m+' minutah'):'Skuhaš v '+m+' minutah';return d.l[0]&&d.l[0][0]==='Perfect Meals'?'Iz hladilnika, samo pogreješ':/ramen|Savoury/.test(d.t)?'Zaliješ z vrelo vodo':'Že pripravljeno'}
+function pokazi(){const d=vrsta[mesto],[c,f]=M[d.t],k=$('karta');k.replaceChildren();
+const a=el('div','nov'),b=el('div','nov'),h=el('h1','',d.t);h.tabIndex=-1;a.append(el('p','kako',kako(d)),h,el('p','op',d.o));
+const m=el('div','mk');[[d.p+' g','beljakovin'],[c+' g','oglj. hidratov'],[f+' g','maščob'],[d.k,'kcal']].forEach(x=>{const q=el('div');q.append(el('b','',x[0]),el('span','',x[1]));m.append(q)});b.append(m);
+const pm=d.l[0]&&d.l[0][0]==='Perfect Meals';b.append(el('p','ocena',pm?'Naročiš do nedelje, dostava v sredo':'Približne vrednosti'));
+let l=d.l;const bl=l.filter(x=>x[0]==='Najdi v bližini');if(zunaj()&&bl.length)l=bl;
+if(l.length){const w=el('div','kje');w.style.marginTop='20px';w.append(el('h2','',d.n==='n'?(zunaj()?'Kje':'Naroči pri'):d.n==='s'?'Sestavine':'Kje dobiš'));const p=el('div','po');l.forEach(x=>p.append(povezava(x)));w.append(p);b.append(w)}
+k.append(a,b);scrollTo(0,0)}
+function zacni(p){zelja=p;vrsta=vrstniRed(p);mesto=0;pokazi();pojdi('ideja')}
+$('druga').onclick=()=>{const z=vrsta[mesto];if(++mesto>=vrsta.length){vrsta=vrstniRed(zelja);if(vrsta[0]===z)vrsta.push(vrsta.shift());mesto=0}pokazi()};
+$('vseeno').onclick=()=>zacni('');
+function domov(){const w=$('kje');w.replaceChildren();for(const k in KJE){const b=el('button','',KJE[k]);b.type='button';b.setAttribute('aria-pressed',k===kje);b.onclick=()=>{kje=k;shr.set('kje',k);domov();$('kje').children[Object.keys(KJE).indexOf(k)].focus()};w.append(b)}
+const g=$('pase');g.replaceChildren();for(const p in PASE){let[n,o,c]=PASE[p];if(p==='na'&&zunaj()){n='V restavraciji';o='Kaj naročiti'}if(p==='th'&&zunaj())o='Brez kuhinje';const b=el('button');b.type='button';b.style.setProperty('--b',c);b.append(el('b','',n),el('span','',o));b.onclick=()=>zacni(p);g.append(b)}}
+// zasloni; gumb ali poteg nazaj na telefonu deluje
+const pojdi=v=>{location.hash=v};
+function zaslon(){let v=location.hash.slice(1);if(!$('v-'+v)||(v==='ideja'&&!vrsta.length))v='';document.querySelectorAll('.z').forEach(z=>z.hidden=z.id!=='v-'+v);scrollTo(0,0);const h=$('v-'+v).querySelector('h1');if(h&&v)h.focus({preventScroll:true})}
+addEventListener('hashchange',zaslon);document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>pojdi(b.dataset.v));
 const kv=shr.get('kov',{});['Huel Black, 1 vrečka po 90 g na dan','Šejker','Proteinske ploščice, 2 na dan','Kreatin in vitamin D v škatlici po dnevih','Elastika za trening v sobi','Steklenica za vodo'].forEach((t,i)=>{const li=el('li'),l=el('label'),c=el('input');c.type='checkbox';c.checked=!!kv[i];c.onchange=()=>{kv[i]=c.checked;shr.set('kov',kv)};l.append(c,t);li.append(l);$('kov').append(li)});
 [['Mlečna',
 [316,['Skyr natur 450 g',661082,2],['Pusta skuta 500 g',259841],['Proteinski napitek 330 ml',652998,3],['Proteinski puding 200 g',652726,2],['Kefir 500 ml',543857]],
@@ -310,12 +268,7 @@ const pok=()=>{const[p,...x]=ideje[i];s.textContent='Ideja '+(i+1)+' od '+ideje.
 m.onclick=()=>{i=(i+1)%ideje.length;const z=shr.get('kosi',{});z[ime]=i;shr.set('kosi',z);pok()};
 c.onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(ime+' košarica\n'+ideje[i].slice(1).map(x=>(x[2]||1)+'× '+x[0]).join('\n'))}catch{ok=0}c.textContent=ok?'Kopirano':'Ni uspelo';setTimeout(()=>c.textContent='Kopiraj seznam',1500)};
 g.append(el('h3','',ime),m);b.append(g,s,u,c);pok();$('kos').append(b)});
-[['Tedenski meni','https://www.spar.si/restavracija-interspar/tedenski-meni'],W('Naroči: Citypark','restavracija-interspar-citypark'),W('Naroči: Vič','restavracija-interspar-vic')].forEach(a=>{const x=povezava(a);x.className='cip';x.style.cssText='text-decoration:none;color:inherit';$('inter').append(x)});
-risi();shrani();
-// ob odpiranju ali zapiranju telefona ostane isti obrok na zaslonu
-let sir=innerWidth,sidro=null;
-addEventListener('scroll',()=>{if(innerWidth!==sir)return;sidro=[...document.querySelectorAll('.k,section[id]:not(#izbira)')].find(e=>{const b=e.getBoundingClientRect();return b.bottom>60&&b.top<innerHeight})||null;if(scrollY<200)sidro=null},{passive:true});
-addEventListener('resize',()=>{if(innerWidth===sir)return;const s=sidro;setTimeout(()=>{sir=innerWidth;if(s&&s.isConnected)s.scrollIntoView({block:'start',behavior:'instant'})},60)});
+domov();zaslon();
 </script>
 </body>
 </html>
