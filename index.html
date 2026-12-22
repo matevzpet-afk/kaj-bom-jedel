@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#22211d">
+<meta name="apple-mobile-web-app-title" content="Kaj bom jedel">
+<title>Kaj bom jedel danes?</title>
+<link rel="icon" href="ikona.png"><link rel="apple-touch-icon" href="ikona.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--papir:#fbf9f4;--crnilo:#1b1a17;--siva:#5d584e;--linija:#ddd6c8;--zlato:#8a6c38;--zlatos:#c9ad79;--temno:#22211d;--senca:#f3eee2;--serif:"Didot","Bodoni 72","Playfair Display",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--papir);color:var(--crnilo);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;padding-bottom:110px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:var(--zlato)}
+:focus-visible{outline:2px solid var(--zlato);outline-offset:3px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--temno);color:#f3efe6;padding:44px 0 40px}
+h1{font:400 clamp(38px,8vw,68px)/1.04 var(--serif)}
+h1 em{color:var(--zlatos)}
+header p{margin-top:14px;max-width:34em;color:#ddd6c6}
+nav{display:flex;gap:22px;margin-top:24px;flex-wrap:wrap}
+nav a{color:#f3efe6;text-decoration:none;border-bottom:1px solid var(--zlatos);padding:6px 0;font-size:15px}
+h2{font:400 clamp(27px,5vw,38px)/1.15 var(--serif)}
+section{padding:44px 0 0}
+fieldset{border:0;margin-top:26px}
+legend{font-weight:600;margin-bottom:10px}
+.cipi{display:flex;flex-wrap:wrap;gap:8px}
+.cip{border:1px solid #b9b09d;border-radius:99px;padding:10px 17px;min-height:44px;background:#fff}
+.cip[aria-pressed=true]{background:var(--temno);color:#fff;border-color:var(--temno)}
+@media(hover:hover){.cip:hover{border-color:var(--crnilo)}}
+.vrsta{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:34px;padding-bottom:12px;border-bottom:1px solid var(--crnilo)}
+.gumb{background:var(--zlato);color:#fff;border-radius:99px;padding:11px 20px;min-height:44px;font-weight:600}
+.skup{margin-top:28px}
+.skup>h3{font-weight:600;font-size:17px;margin-bottom:12px}
+.skup>h3 span{font-weight:400;color:var(--siva)}
+.mreza{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.k{background:#fff;border:1px solid var(--linija);border-radius:10px;padding:18px;display:flex;flex-direction:column}
+.k h4{font:400 22px/1.2 var(--serif)}
+.k p{margin-top:8px;font-size:15px;color:#3f3b34}
+.k .st{margin-top:12px;font-size:15px;font-variant-numeric:tabular-nums}
+.k .st b{font-size:17px}
+.k .li{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;flex:1;align-content:flex-start}
+.k .li a{font-size:15px;padding:6px 0;text-underline-offset:3px}
+.k button{margin-top:12px;border:1px solid var(--crnilo);border-radius:99px;min-height:44px;padding:9px 16px;font-weight:600;font-size:15px}
+.k button.ok{background:var(--senca);border-color:var(--senca)}
+.k.izbran{border:2px solid var(--zlato);background:#fffdf7}
+.prazno{padding:20px 0;color:var(--siva)}
+.dva{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px;margin-top:20px}
+.b{background:var(--senca);border-radius:10px;padding:18px}
+.b h3{font:400 21px/1.2 var(--serif);margin-bottom:6px}
+.b p{font-size:15px}
+.fr{display:block;width:100%;text-align:left;border-bottom:1px solid var(--linija);padding:13px 0;min-height:44px}
+.fr i{font:italic 400 19px/1.3 var(--serif);display:block}
+.fr span{font-size:14px;color:var(--siva)}
+h3.pod{font-weight:600;font-size:17px;margin:32px 0 6px}
+.sez{list-style:none;columns:2;column-gap:36px;margin-top:8px}
+.sez li{break-inside:avoid;border-bottom:1px solid var(--linija)}
+.sez label,.sez .r{display:flex;gap:12px;align-items:center;min-height:48px;padding:7px 0;font-size:15px}
+.sez input{width:20px;height:20px;accent-color:var(--zlato);flex:none}
+.sez .r{justify-content:space-between}.sez .r span{color:var(--siva);white-space:nowrap;font-size:14px}
+@media(max-width:680px){.sez{columns:1}}
+.opomba{margin-top:36px;font-size:14px;color:var(--siva);max-width:62em}
+#dan{position:fixed;left:0;right:0;bottom:0;background:var(--temno);color:#f3efe6;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
+#dan .w{display:flex;gap:14px;align-items:center}
+.m{flex:1;white-space:nowrap;font-size:clamp(12px,3.5vw,14px);font-variant-numeric:tabular-nums;min-width:0}
+.m i{display:block;height:5px;border-radius:9px;background:#4a4740;margin-top:5px;overflow:hidden}
+.m i:after{content:"";display:block;height:100%;width:var(--d,0%);background:var(--zlatos);transition:width .3s}
+#odpri{border:1px solid #8c8677;border-radius:99px;padding:8px 16px;min-height:44px;white-space:nowrap}
+dialog{margin:auto;border:0;border-radius:14px;padding:24px;width:min(460px,calc(100vw - 32px));max-height:80vh;color:var(--crnilo);background:var(--papir)}
+dialog::backdrop{background:rgba(20,19,16,.6)}
+dialog li{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--linija);min-height:50px;font-size:15px}
+dialog li button{min-width:44px;min-height:44px;text-decoration:underline;font-size:14px}
+dialog .dno{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+dialog .dno button{border:1px solid var(--crnilo);border-radius:99px;padding:10px 18px;min-height:44px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Kaj bom jedel <em>danes?</em></h1>
+<p>Izberi, kje si in kaj ti paše. Dobiš obrok, ki ga sestaviš, naročiš ali samo pogreješ.</p>
+<nav><a href="#hotel">Hotel in pot</a><a href="#spar">Spar košarica</a><a href="#kovcek">Kovček</a></nav>
+</div></header>
+<main class="w">
+<section id="izbira" style="padding-top:12px">
+<fieldset><legend>Kje si?</legend><div class="cipi" id="kje"></div></fieldset>
+<fieldset><legend>Kaj ti paše?</legend><div class="cipi" id="pase"></div></fieldset>
+<fieldset><legend>Kateri obrok?</legend><div class="cipi" id="obrok"></div></fieldset>
+<div class="vrsta"><h2 id="stevec" aria-live="polite"></h2><button class="gumb" id="izberi">Izberi namesto mene</button></div>
+<div id="rez"></div>
+</section>
+
+<section id="hotel">
+<h2>Hotel in pot</h2>
+<div class="dva">
+<div class="b"><h3>Zajtrk na bifeju</h3><p>Najprej jajca in puran ali losos, potem jogurt in sadje, na koncu ena rezina kruha. Brez soka in rogljičkov.</p></div>
+<div class="b"><h3>Poslovno kosilo</h3><p>Riba ali zrezek z žara, zelenjava, ena priloga. Kruh ostane v košari, omaka pride posebej.</p></div>
+<div class="b"><h3>Pozna večerja</h3><p>Omleta, juha in piščanec ali solata z lososom. Če je kuhinja zaprta, Huel z vodo.</p></div>
+<div class="b"><h3>Prvi dan v hotelu</h3><p>V najbližji trgovini kupi vodo, skyr, sadje in puranjo šunko. Prosi za hladilnik v sobi.</p></div>
+</div>
+<h3 class="pod">Najdi v bližini, kjerkoli si</h3>
+<div class="cipi" id="blizu"></div>
+<h3 class="pod">Kako naročiš v angleščini</h3>
+<p style="font-size:14px;color:var(--siva)">Pritisni na stavek, da ga kopiraš.</p>
+<div id="fraze"></div>
+</section>
+
+<section id="kovcek"><h2>V kovčku imej vedno</h2><ul class="sez" id="kov"></ul></section>
+
+<section id="spar"><h2>Spar košarica</h2>
+<p style="margin-top:8px">Izdelki, iz katerih sestaviš skoraj vse obroke. Povezava odpre izdelek v spletni trgovini.</p>
+<ul class="sez" id="kos"></ul></section>
+
+<p class="opomba">Številke z znakom ~ so ocene, ker jih restavracije ne objavljajo. Pri Perfect Meals, Sparu in Huelu so vzete z njihovih strani decembra 2026; ponudba se lahko spremeni. Perfect Meals: naročilo do nedelje do polnoči, dostava v sredo. Vneseni obroki ostanejo samo v tvojem telefonu.</p>
+</main>
+
+<div id="dan"><div class="w">
+<div class="m" id="mk"><span></span><i></i></div><div class="m" id="mp"><span></span><i></i></div>
+<button id="odpri">Moj dan</button></div></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Moj dan</h2><ul id="dl" style="margin-top:12px"></ul><div class="dno"><button id="zapri">Zapri</button><button id="pocisti">Začni znova</button></div></dialog>
+
+<script>
+const S=q=>'https://online.spar.si/search?name='+encodeURIComponent(q),SP=i=>'https://online.spar.si/p/izdelek-'+i,
+P=s=>[['Perfect Meals','https://perfectmeals.si/izdelek/'+s+'/']],W=(n,s)=>[n,'https://wolt.com/sl/svn/ljubljana/restaurant/'+s],
+G=q=>['Najdi v bližini','https://www.google.com/maps/search/'+encodeURIComponent(q)],
+HB='https://eu.huel.com/products/huel-black-edition',HR='https://eu.huel.com/products/huel-black-edition-ready-to-drink',HH='https://eu.huel.com/products/hot-and-savoury-meal-packs',HP='https://eu.huel.com/products/huel-bar';
+const KJE={doma:'Doma',pisarna:'V pisarni',hotel:'V hotelu',pot:'Na poti'},
+PASE={riz:'Riž',skleda:'Skleda',meso:'Meso in krompir',riba:'Riba',testenine:'Testenine',tekoce:'Nekaj tekočega',sladko:'Nekaj sladkega',roka:'Na roko'},
+OBR={zajtrk:'Zajtrk',glavni:'Kosilo ali večerja',malica:'Malica'};
+// [ime, opis, kcal, beljakovine, ocena?, kje, paše, obrok, način, povezave]
+const D=[
+['Riž s piščancem in zelenjavo','200 g piščanca, 70 g basmatija, 200 g zelenjave za vok, žlica olja. 15 minut.',650,56,0,'doma','riz skleda','glavni','s',[['Piščanec',S('piščančji file')],['Basmati',S('basmati')],['Zelenjava',S('zelenjava vok')]]],
+['Hitra skleda s tuno','3 male pločevinke tune, 150 g čičerike, mešana solata, žlica olja, rezina kruha. Brez kuhanja.',525,44,0,'doma pisarna hotel','skleda riba','glavni','s',[['Tuna',S('tuna v lastnem soku')],['Čičerika',S('čičerika')],['Solata',S('mešana solata')]]],
+['Losos s krompirjem','180 g lososa in 250 g krompirja v pečico, zraven velika solata.',620,43,0,'doma','riba meso','glavni','s',[['Losos',S('file lososa')],['Solata',S('mešana solata')]]],
+['Testenine s puranom','80 g polnozrnatih testenin, 180 g mletega purana, paradižnikovi pelati.',605,53,0,'doma','testenine','glavni','s',[['Testenine',S('polnozrnate testenine')],['Puran',S('puranji file')]]],
+['Tortilji s piščancem in sirom','2 polnozrnati tortilji, 120 g piščančjih prsi v rezinah, 100 g zrnatega sira, zelenjava.',590,46,0,'doma pisarna','roka','glavni','s',[['Tortilje',S('tortilja polnozrnata')],['Piščančje prsi',S('piščančje prsi narezek')],['Zrnati sir',S('cottage')]]],
+['Omleta z zelenjavo','3 jajca, 150 g beljakov, 80 g piščančjih prsi v rezinah, zelenjava, rezina kruha.',470,53,0,'doma','meso','zajtrk glavni','s',[['Beljaki',S('beljaki')],['Jajca',S('jajca')]]],
+['Gosta juha s piščancem','Pol litra pripravljene zelenjavne juhe, vanjo 150 g piščanca in 100 g čičerike.',450,45,1,'doma','tekoce','glavni','s',[['Juha',S('zelenjavna juha')],['Piščanec',S('piščančji file')]]],
+['Gost sadni napitek','300 ml proteinskega napitka, banana, pest jagodičevja, 30 g ovsenih kosmičev, žlička mandljevega masla. Zmešaj.',510,38,0,'doma','tekoce sladko','zajtrk glavni','s',[['Proteinski napitek',S('proteinski napitek')],['Jagodičevje',S('gozdni sadeži')]]],
+['Skyr z jagodičevjem','450 g skyra natur, 40 g ovsenih kosmičev, pest jagodičevja, 10 mandljev.',490,50,0,'doma pisarna hotel','sladko skleda','zajtrk','s',[['Skyr',S('skyr')],['Kosmiči',S('ovseni kosmiči')],['Mandlji',S('mandlji')]]],
+['Kruh s skuto in lososom','2 rezini polnozrnatega kruha, 200 g puste skute, 80 g dimljenega lososa.',470,50,0,'doma pisarna hotel','riba roka','zajtrk glavni','s',[['Skuta',S('pusta skuta')],['Losos',S('losos dimljen')]]],
+['Huel Black in banana','90 g praška z vodo, zraven banana. Pripravljeno v minuti.',505,41,0,'doma pisarna hotel pot','tekoce sladko','zajtrk glavni','s',[['Huel Black',HB]]],
+['Zajtrk na hotelskem bifeju','Omleta iz 3 jajc, puranja šunka, navaden jogurt, rezina kruha, sadje.',580,40,1,'hotel','meso','zajtrk','s',[]],
+['Bifejska skleda','Navaden jogurt, sadje, oreški, zraven 2 kuhani jajci in puranja šunka.',480,38,1,'hotel','sladko skleda','zajtrk','s',[]],
+['Dimljeni losos z bifeja','Losos, 2 jajci, zelenjava, rezina polnozrnatega kruha.',450,38,1,'hotel','riba roka','zajtrk','s',[]],
+
+['Poke z dvojnim mesom','Dvojni piščanec ali tuna, pol riža, več zelenjave, omaka posebej.',600,50,1,'doma pisarna hotel pot','skleda riz riba','glavni','n',[W('White Swan','white-swan-poke-bowl'),W('TINK','tink-superfood-cafe'),W('Ondori','ondori'),G('poke bowl')]],
+['Tajski wok ali curry','S piščancem ali govedino, dvojno meso, ena pest riža.',700,50,1,'doma pisarna hotel','riz skleda','glavni','n',[W('On Thai','on-thai'),W('On Thai Šiška','on-thai-siska'),G('thai restaurant')]],
+['Burrito bowl','Piščanec ali govedina, brez kisle smetane in nachosa.',650,45,1,'doma pisarna hotel pot','skleda riz','glavni','n',[W('Chili & Limes','chili-limes'),G('burrito bowl')]],
+['Burger z dvojnim mesom','Solata namesto pomfrija, brez sladke pijače. Enkrat na teden.',800,50,1,'doma pisarna hotel pot','roka meso','glavni','n',[W('Hood Burger Center','hood-burger-center'),W('Hood Burger BTC','hood-burger-btc'),G('burger')]],
+['Zrezek ali piščanec z žara','Krompir ali riž, velika solata, omaka posebej.',650,50,1,'hotel pot','meso','glavni','n',[G('grill restaurant')]],
+['Riba z žara','Dvojna zelenjava, malo krompirja, olje posebej.',550,45,1,'hotel pot','riba','glavni','n',[G('fish restaurant')]],
+['Japonska juha z mesom','Ramen z dodatnim mesom in jajcem; rezance pusti do polovice.',650,40,1,'doma pisarna hotel','tekoce testenine','glavni','n',[W('Ondori','ondori'),G('ramen')]],
+['Testenine v restavraciji','Pol porcije testenin, zraven piščanec ali riba in solata. Brez smetanove omake.',700,42,1,'hotel pot','testenine','glavni','n',[G('italian restaurant')]],
+['Sashimi in riž','10–12 kosov surove ribe, skodelica riža, miso juha.',550,42,1,'hotel pot','riba riz','glavni','n',[G('sushi')]],
+['Juha in piščančja solata','Bistra ali zelenjavna juha, nato solata s piščancem. Dobiš skoraj v vsakem hotelu.',500,42,1,'hotel','tekoce skleda','glavni','n',[]],
+
+['Fitnes piščanec XL','Piščanec, riž, brokoli.',530,71,0,'doma pisarna','riz','glavni','p',P('fitnes-piscanec-xl')],
+['BBQ piščanec XL','Piščanec, integralni riž, paprika, bučke.',565,70,0,'doma pisarna','riz','glavni','p',P('bbq-piscanec-xl')],
+['Piščančji trakci XL','Piščanec, riž, paprika, por.',619,71,0,'doma pisarna','riz skleda','glavni','p',P('piscancji-trakci-xl')],
+['Curry z gamberi XL','Gamberi, kokosovo mleko, basmati, edamame. Vsebuje arašide.',514,47,0,'doma pisarna','riz skleda riba','glavni','p',P('curry-z-gamberi-xl')],
+['Goveje stegno s krompirjem XL','Govedina in pečen krompir.',570,60,0,'doma pisarna','meso','glavni','p',P('goveje-stegno-s-pecenim-krompirjem-xl')],
+['Puran na žaru XL','Puran, krompir, brokoli. Najlažji med velikimi.',403,63,0,'doma pisarna','meso','glavni','p',P('puran-na-zaru-xl')],
+['Piščanec z bučnim pirejem','Piščanec, bučni pire, pečena zelenjava.',505,75,0,'doma pisarna','meso','glavni','p',P('piscanec-z-bucnim-pirejem-in-peceno-zelenjavo')],
+['Losos z rižem XL','Losos, integralni riž, stročji fižol.',560,44,0,'doma pisarna','riba riz','glavni','p',P('losos-s-strocjim-fizolom-in-integralnim-rizem-xl')],
+['Losos z ajdovo kašo','Losos in ajdova kaša.',590,45,0,'doma pisarna','riba','glavni','p',P('filelososa-ajdova')],
+['Toskanski piščanec XL','Piščanec, polnozrnati peresniki, bučke.',475,55,0,'doma pisarna','testenine','glavni','p',P('toskanski-piscanec-xl')],
+['Puranji bolognese XL','Puran, polnozrnate testenine, paradižnik.',667,52,0,'doma pisarna','testenine','glavni','p',P('puranji-bolognese-xl')],
+['Goveja tortilja','Dobra topla ali hladna, zato gre tudi s tabo.',482,36,0,'doma pisarna pot','roka','glavni','p',P('goveja-tortilija')],
+['Piščančja tortilja','Piščanec, koruza, fižol, mocarela.',462,31,0,'doma pisarna pot','roka','glavni','p',P('piscancja-tortilija')],
+['Palačinke s sirotko','Banana, jajca, kosmiči, gozdni sadeži.',377,28,0,'doma pisarna','sladko','zajtrk malica','p',P('whey-palacinke')],
+['Huel Hot & Savoury','Topel obrok, preliješ z vrelo vodo iz sobnega grelnika. Dodaj proteinski napitek.',400,25,0,'pisarna hotel','testenine riz skleda','glavni','p',[['Huel',HH]]],
+['Huel Black v plastenki','Pripravljen za pitje, brez šejkerja.',400,35,0,'pisarna hotel pot','tekoce sladko','zajtrk glavni','p',[['Huel',HR]]],
+['Sendvič s piščancem ali tuno','Polnozrnat, brez majoneze. Zraven proteinski napitek.',600,50,1,'pisarna pot','roka','glavni','p',[['Spar To Go',S('sendvič')],G('supermarket')]],
+['Trgovinska skleda','Solata ali kuhan riž iz trgovine, zraven pakiran piščanec in skyr.',550,48,1,'hotel pot','skleda riz meso','glavni','p',[G('supermarket')]],
+['Testeninska solata s tuno','Izberi najmanjšo, dodaj še pločevinko tune ali proteinski napitek.',600,42,1,'pot pisarna','testenine riba','glavni','p',[['Tuna',S('tuna v lastnem soku')],G('supermarket')]],
+
+['Proteinski napitek','Spar High Protein, 330 ml. Hladilnika do odprtja ne potrebuje.',215,36,0,'doma pisarna hotel pot','tekoce sladko','malica','p',[['Spar',SP(652998)]]],
+['Dva lončka skyra','2 × 140 g, naravni ali sadni.',145,27,0,'doma pisarna hotel pot','sladko roka','malica','p',[['Skyr',SP(659468)]]],
+['Proteinski puding in jabolko','200 g pudinga, vanilija ali čokolada.',240,20,0,'doma pisarna hotel','sladko','malica','p',[['Čokolada',SP(652726)],['Vanilija',SP(652725)]]],
+['Sušeno goveje meso in mandarina','80 g narezka. Slano, sitno, brez kuhanja.',200,31,0,'doma pisarna hotel pot','meso roka','malica','p',[['Spar Premium',SP(394684)]]],
+['Huel ploščica','Za torbo, ko ni nič drugega.',210,15,1,'pisarna hotel pot','roka sladko','malica','p',[['Huel',HP]]],
+['Dimljeni losos in kumare','80 g lososa, kumara, žlica zrnatega sira.',165,19,0,'doma hotel','riba','malica','s',[['Losos',SP(426910)]]],
+['Edamame','150 g mladih sojinih zrn, 5 minut v vrelo vodo, sol.',230,21,0,'doma','skleda','malica','s',[['Edamame',SP(608261)]]]
+].map((d,i)=>({i,t:d[0],o:d[1],k:d[2],p:d[3],e:d[4],kje:d[5].split(' '),pase:d[6].split(' '),obr:d[7].split(' '),n:d[8],l:d[9]}));
+const N={s:['Sestavi',''],n:['Naroči','restavracija ali dostava'],p:['Pripravljeno','pogreješ ali samo odpreš']};
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const shr={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const st={kje:shr.get('kje','doma'),pase:'',obrok:''};
+const danes=()=>new Date().toLocaleDateString('sl');
+let dan=shr.get('dan',null);if(!dan||dan.d!==danes())dan={d:danes(),x:[]};
+function cipi(id,o,vse){const w=$(id);w.replaceChildren();const r=vse?{'':vse,...o}:o;for(const k in r){const b=el('button','cip',r[k]);b.type='button';b.setAttribute('aria-pressed',st[id]===k);b.onclick=()=>{st[id]=k;if(id==='kje')shr.set('kje',k);risi();w.children[Object.keys(r).indexOf(k)].focus()};w.append(b)}}
+const hit=()=>D.filter(d=>d.kje.includes(st.kje)&&(!st.pase||d.pase.includes(st.pase))&&(!st.obrok||d.obr.includes(st.obrok)));
+function povezava(a){const x=el('a','',a[0]);x.href=a[1];x.target='_blank';x.rel='noopener noreferrer';return x}
+function karta(d){const k=el('article','k');k.id='j'+d.i;k.append(el('h4','',d.t),el('p','',d.o));const s=el('div','st'),z=d.e?'~':'';s.append(el('b','',z+d.p+' g'),' beljakovin · '+z+d.k+' kcal');k.append(s);const l=el('div','li');d.l.forEach(a=>l.append(povezava(a)));k.append(l);const b=el('button','','Dodaj v moj dan');b.type='button';b.setAttribute('aria-label','Dodaj v moj dan: '+d.t);b.onclick=()=>{dodaj(d);b.textContent='Dodano';b.classList.add('ok');setTimeout(()=>{b.textContent='Dodaj v moj dan';b.classList.remove('ok')},1500)};k.append(b);return k}
+function obrokov(n){const m=n%100;return m===1?'obrok':m===2?'obroka':m===3||m===4?'obroki':'obrokov'}
+function risi(){cipi('kje',KJE);cipi('pase',PASE,'Vseeno');cipi('obrok',OBR,'Vsi');const h=hit(),r=$('rez');r.replaceChildren();$('stevec').textContent=h.length+' '+obrokov(h.length)+' zate';$('izberi').hidden=!h.length;
+if(!h.length){const p=el('p','prazno','Za to kombinacijo nimam predloga. ');const b=el('button','','Pokaži vse za ta kraj');b.style.textDecoration='underline';b.onclick=()=>{st.pase='';st.obrok='';risi()};p.append(b);r.append(p)}
+for(const n of(st.kje==='doma'?'spn':st.kje==='pisarna'?'pns':st.kje==='hotel'?'nsp':'pns')){const x=h.filter(d=>d.n===n);if(!x.length)continue;const s=el('div','skup'),t=el('h3','',N[n][0]);if(N[n][1])t.append(el('span','',' · '+N[n][1]));const m=el('div','mreza');x.forEach(d=>m.append(karta(d)));s.append(t,m);r.append(s)}}
+let zad=-1;$('izberi').onclick=()=>{let h=hit();if(h.length>1)h=h.filter(d=>d.i!==zad);const d=h[Math.floor(Math.random()*h.length)];zad=d.i;document.querySelectorAll('.izbran').forEach(e=>e.classList.remove('izbran'));const e=$('j'+d.i);e.classList.add('izbran');e.scrollIntoView({block:'center'})};
+const CK=2000,CP=160;
+function dodaj(d){if(dan.d!==danes())dan={d:danes(),x:[]};dan.x.push([d.t,d.k,d.p]);shrani()}
+function shrani(){shr.set('dan',dan);const k=dan.x.reduce((a,x)=>a+x[1],0),p=dan.x.reduce((a,x)=>a+x[2],0);
+$('mp').firstChild.textContent=p+' / '+CP+' g beljakovin';$('mk').firstChild.textContent=k+' / '+CK+' kcal';
+$('mp').lastChild.style.setProperty('--d',Math.min(100,p/CP*100)+'%');$('mk').lastChild.style.setProperty('--d',Math.min(100,k/CK*100)+'%');
+const l=$('dl');l.replaceChildren();if(!dan.x.length)l.append(el('li','','Danes še ni vnosov. Pri obroku pritisni »Dodaj v moj dan«.'));dan.x.forEach((x,i)=>{const li=el('li');li.append(el('span','',x[0]+' · '+x[2]+' g · '+x[1]+' kcal'));const b=el('button','','Odstrani');b.onclick=()=>{dan.x.splice(i,1);shrani()};li.append(b);l.append(li)})}
+$('odpri').onclick=()=>$('dlg').showModal();$('zapri').onclick=()=>$('dlg').close();$('pocisti').onclick=()=>{dan.x=[];shrani()};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+[['Poke','poke bowl'],['Žar','grill restaurant'],['Riba','fish restaurant'],['Suši','sushi'],['Zdrava hrana','healthy food'],['Trgovina','supermarket'],['Fitnes','gym']].forEach(a=>{const x=povezava([a[0],G(a[1])[1]]);x.className='cip';x.style.cssText='text-decoration:none;color:inherit';$('blizu').append(x)});
+[['Could I have extra vegetables instead of the fries?','Zelenjava namesto pomfrija.'],['Sauce on the side, please.','Omaka posebej.'],['Could I get a double portion of chicken?','Dvojna porcija piščanca.'],['A three-egg omelette with vegetables, please.','Omleta iz treh jajc z zelenjavo.'],['Is the fish grilled or fried? I would like it grilled.','Riba naj bo z žara, ne ocvrta.'],['Could I have a fridge in my room, please?','Prošnja za hladilnik v sobi.']].forEach(f=>{const b=el('button','fr');b.type='button';const s=el('span','',f[1]);b.append(el('i','',f[0]),s);b.onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(f[0])}catch{ok=0}s.textContent=ok?'Kopirano.':'Kopiranje ni uspelo, stavek označi ročno.';setTimeout(()=>s.textContent=f[1],1500)};$('fraze').append(b)});
+const kv=shr.get('kov',{});['Huel Black, 1 vrečka po 90 g na dan','Šejker','Proteinske ploščice, 2 na dan','Kreatin in vitamin D v škatlici po dnevih','Elastika za trening v sobi','Steklenica za vodo'].forEach((t,i)=>{const li=el('li'),l=el('label'),c=el('input');c.type='checkbox';c.checked=!!kv[i];c.onchange=()=>{kv[i]=c.checked;shr.set('kov',kv)};l.append(c,t);li.append(l);$('kov').append(li)});
+[['Skyr natur, 450 g',661082,'43 g'],['Skyr v lončkih, 2 × 140 g',659468,'27 g'],['Proteinski napitek, 330 ml',652998,'36 g'],['Proteinski puding, 200 g',652726,'20 g'],['Pusta skuta, 500 g',259841,'65 g'],['Jajčni beljaki, 500 g',505764,'49 g'],['Piščančje prsi v rezinah, 250 g',587025,'45 g'],['Sušeno goveje stegno, 80 g',394684,'31 g'],['Dimljeni losos, 80 g',426910,'16 g'],['Tuna v lastnem soku, 3 × 65 g',587420,'31 g'],['Piščančji file, 500 g',571608,''],['Riž basmati, 1 kg',467614,''],['Zelenjava za vok, 330 g',640990,''],['Mešana solata, 150 g',438819,''],['Polnozrnate tortilje',514244,''],['Ovseni kosmiči, 500 g',654950,''],['Gozdni sadeži, 250 g',639625,''],['Mandlji, 200 g',200482,'']].forEach(a=>{const li=el('li'),r=el('div','r');r.append(povezava([a[0],SP(a[1])]),el('span','',a[2]?a[2]+' beljakovin':''));li.append(r);$('kos').append(li)});
+risi();shrani();
+</script>
+</body>
+</html>
