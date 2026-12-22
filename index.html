@@ -57,6 +57,7 @@ legend{font-weight:600;margin-bottom:10px}
 .b p{font-size:15px}
 dt{font-weight:600;font-size:14px;margin-top:10px;color:var(--zlato)}dd{font-size:15px}
 .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:20px}
+.kg{display:flex;justify-content:space-between;align-items:center;gap:12px}.ks{display:flex;flex-direction:column}.ks>button{margin-top:auto;align-self:flex-start}.ks .men{background:var(--zlato);border-color:var(--zlato);color:#fff;flex:none}
 .ks ul{list-style:none;margin:8px 0 12px}.ks li{border-bottom:1px solid var(--linija);font-size:15px}.ks li a{display:inline-block;padding:10px 0;text-underline-offset:3px}.ks button{border:1px solid var(--crnilo);border-radius:99px;min-height:44px;padding:9px 18px;font-weight:600;font-size:15px}
 h3.pod{font-weight:600;font-size:17px;margin:32px 0 6px}
 .sez{list-style:none;columns:2;column-gap:36px;margin-top:8px}
@@ -123,7 +124,7 @@ dialog .dno button{border:1px solid var(--crnilo);border-radius:99px;padding:10p
 <section id="kovcek"><h2>V kovčku imej vedno</h2><ul class="sez" id="kov"></ul></section>
 
 <section id="spar"><h2>Spar košarice</h2>
-<p style="margin-top:8px">Vzemi eno ali dve in obroki za nekaj dni so rešeni. Vsak izdelek se odpre v spletni trgovini, seznam pa lahko kopiraš in pošlješ naprej.</p>
+<p style="margin-top:8px">Vzemi eno ali dve in obroki za nekaj dni so rešeni. Ti kaj ne paše? Pritisni »Druga ideja« in dobiš druge izdelke. Vsak izdelek se odpre v spletni trgovini, seznam pa lahko kopiraš in pošlješ naprej.</p>
 <div class="dva" id="kos"></div>
 <h3 class="pod">Brez kuhanja: restavracija Interspar</h3>
 <p style="font-size:15px">Piščanec ali puran z žara z zelenjavo, wok ali sestavljena solata.</p>
@@ -272,13 +273,43 @@ const l=$('dl');l.replaceChildren();if(!dan.x.length)l.append(el('li','','Danes 
 $('odpri').onclick=()=>$('dlg').showModal();$('zapri').onclick=()=>$('dlg').close();$('pocisti').onclick=()=>{dan.x=[];shrani()};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 [['Poke','poke bowl'],['Žar','grill restaurant'],['Riba','fish restaurant'],['Suši','sushi'],['Zdrava hrana','healthy food'],['Trgovina','supermarket'],['Fitnes','gym']].forEach(a=>{const x=povezava([a[0],G(a[1])[1]]);x.className='cip';x.style.cssText='text-decoration:none;color:inherit';$('blizu').append(x)});
 const kv=shr.get('kov',{});['Huel Black, 1 vrečka po 90 g na dan','Šejker','Proteinske ploščice, 2 na dan','Kreatin in vitamin D v škatlici po dnevih','Elastika za trening v sobi','Steklenica za vodo'].forEach((t,i)=>{const li=el('li'),l=el('label'),c=el('input');c.type='checkbox';c.checked=!!kv[i];c.onchange=()=>{kv[i]=c.checked;shr.set('kov',kv)};l.append(c,t);li.append(l);$('kov').append(li)});
-[['Mlečna',316,[['Skyr natur 450 g',661082,2],['Pusta skuta 500 g',259841],['Proteinski napitek 330 ml',652998,3],['Proteinski puding 200 g',652726,2],['Kefir 500 ml',543857]]],
-['Mesna',285,[['Piščančji file 500 g',571608],['Puranji zrezki 400 g',548455],['Piščančje prsi v rezinah 250 g',587025],['Sušeno goveje stegno 80 g',394684]]],
-['Ribja',100,[['Divji losos, file 250 g',588062],['Tuna v lastnem soku 3 × 65 g',587420],['Dimljeni losos 80 g',426910],['Edamame 300 g',608261]]],
-['To go',0,[['Polnozrnate tortilje',514244],['Piščančje prsi v rezinah 100 g',597526,2],['Zrnati sir 250 g',548511],['Proteinska ploščica 45 g',619515,3],['Proteinski napitek 330 ml',652998,3]]],
-['Priloge in zelenjava',0,[['Riž basmati 1 kg',467614],['Polnozrnate testenine 500 g',482348],['Kvinoja 500 g',591397],['Čičerika 380 g',658869],['Zelenjava za vok 330 g',640990],['Mešana solata 150 g',438819]]],
-['Za zajtrk',0,[['Ovseni kosmiči 500 g',654950],['Gozdni sadeži 250 g',639625],['Mandlji 200 g',200482],['Jajca proste reje, 6 kosov',532590],['Jajčni beljaki 500 g',505764]]]
-].forEach(k=>{const b=el('div','b ks');b.append(el('h3','',k[0]));if(k[1])b.append(el('p','','~'+k[1]+' g beljakovin skupaj'));const u=el('ul');k[2].forEach(x=>{const li=el('li');li.append(povezava([x[0],SP(x[1])]));if(x[2])li.append(' × '+x[2]);u.append(li)});const c=el('button','','Kopiraj seznam');c.type='button';c.setAttribute('aria-label','Kopiraj seznam: '+k[0]);c.onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(k[0]+' košarica\n'+k[2].map(x=>(x[2]||1)+'× '+x[0]).join('\n'))}catch{ok=0}c.textContent=ok?'Kopirano':'Ni uspelo';setTimeout(()=>c.textContent='Kopiraj seznam',1500)};b.append(u,c);$('kos').append(b)});
+[['Mlečna',
+[316,['Skyr natur 450 g',661082,2],['Pusta skuta 500 g',259841],['Proteinski napitek 330 ml',652998,3],['Proteinski puding 200 g',652726,2],['Kefir 500 ml',543857]],
+[310,['Grški odcejen jogurt 0 % 950 g',615409],['Zrnati sir 200 g',328552,2],['Lahka mozzarella 125 g',239642,2],['Proteinski napitek vanilija 0,5 l',554176,2],['Pinjenec 500 g',472100]],
+[225,['Sveži skyr 500 g',682106],['Proteinski puding čokolada 360 g',594597,2],['Skyr borovnica 2 × 140 g',669836],['Zrnati sir 250 g',548511,2],['Lahek kefir 500 g',386989]],
+[365,['Lahka skuta 1 kg',457578],['Proteinski jogurt natur 500 g',593983,2],['Skyr vanilija 400 g',606197],['Proteinski napitek čokolada 300 ml',673185,3],['Zrnati sir 200 g',328552]]],
+['Mesna',
+[265,['Piščančji file 500 g',571608],['Piščančja nabodala 400 g',488418],['Piščančje prsi v rezinah 250 g',587025],['Sušeno goveje stegno 80 g',394684]],
+[235,['Mleto goveje meso 480 g',411702],['Mleto piščančje meso 400 g',640329],['Puranje prsi v rezinah 100 g',663398,2],['Kuhan pršut 125 g',681091]],
+[240,['Goveji zrezki 520 g',661327],['Piščančje prsi v kosu 400 g',563902],['Puranja šunka 100 g',663399,2],['Kraški pršut 100 g',394680]],
+[220,['Piščančji file s sladkim krompirjem 400 g',656131,2],['Tatarski biftek 200 g',666601],['Piščančje prsi v rezinah 100 g',597526,2],['Sušeno goveje stegno 80 g',394684]]],
+['Ribja',
+[100,['Divji losos, file 250 g',588062],['Tuna v lastnem soku 3 × 65 g',587420],['Dimljeni losos 80 g',426910],['Edamame 300 g',608261]],
+[185,['Brancin, file 270 g',647293],['Očiščene kozice 400 g',485698],['Sardine v oljčnem olju 100 g',634440,2],['Tunina solata s kuskusom 160 g',633634,2]],
+[195,['Oslič, file 900 g',478096],['Tuna v naravnem soku 3 × 80 g',670291],['Losos s kuskusom 170 g',660048,2],['Dimljeni losos 80 g',426910]],
+[190,['Orada, file 450 g',663746],['Črne tigraste kozice 250 g',670244],['Tuna s kvinojo in lečo 170 g',622973,2],['Kuhani repki kozic 150 g',639636]]],
+['To go',
+[0,['Polnozrnate tortilje',514244],['Piščančje prsi v rezinah 100 g',597526,2],['Zrnati sir 250 g',548511],['Proteinska ploščica 45 g',619515,3],['Proteinski napitek 330 ml',652998,3]],
+[0,['Ovsene tortilje, več beljakovin',660166],['Puranje prsi v rezinah 100 g',663398,2],['Lahka mozzarella 125 g',239642,2],['Proteinska ploščica kokos 45 g',619516,3],['Proteinski napitek čokolada 300 ml',673185,3]],
+[0,['Piščančji wrap',444507],['Sendvič Be-Fit',427558],['Skyr borovnica 2 × 140 g',669836],['Proteinski puding 200 g',652726,2],['Mandlji 200 g',200482]],
+[0,['Wrap z lososom in mangom',684708],['Piščančja solata z rižem 160 g',651450,2],['Tunina solata s kuskusom 160 g',633634,2],['Proteinska ploščica brownie 40 g',677213,3],['Jabolka 500 g',296981]]],
+['Priloge in zelenjava',
+[0,['Riž basmati 1 kg',467614],['Polnozrnate testenine 500 g',482348],['Kvinoja 500 g',591397],['Čičerika 380 g',658869],['Zelenjava za vok 330 g',640990],['Mešana solata 150 g',438819]],
+[0,['Krompir 2 kg',668086],['Polnozrnat kuskus 500 g',592228],['Rdeči fižol 3 × 150 g',561341],['Brokoli 500 g',659525],['Slivov paradižnik 500 g',671063],['Rukola 100 g',438811]],
+[0,['Rjavi riž 800 g',527948],['Ajdova kaša, hitra 500 g',492854],['Beli fižol 380 g',658867],['Tribarvna paprika 500 g',659636],['Bučke 500 g',48200],['Špinača 500 g',675447]],
+[0,['Sladki krompir 500 g',438752],['Bulgur 500 g',384269],['Stročji fižol 500 g',686552],['Azijska zelenjava 750 g',647451],['Brokoli in cvetača 400 g',506659],['Solata ledenka',659527]]],
+['Za zajtrk',
+[0,['Ovseni kosmiči 500 g',654950],['Gozdni sadeži 250 g',639625],['Mandlji 200 g',200482],['Jajca proste reje, 6 kosov',532590],['Jajčni beljaki 500 g',505764]],
+[0,['Polnozrnat rženi kruh 500 g',574427],['Jajca, 10 kosov',532385],['Zrnati sir 200 g',328552],['Avokado, 2 kosa',671305],['Češnjev paradižnik 200 g',550810]],
+[0,['Skyr natur 450 g',661082,2],['Borovnice 500 g',671157],['Granola brez dodanega sladkorja 300 g',578880],['Arašidov namaz 350 g',655773],['Banane 500 g',11638]],
+[0,['Ovsene tortilje, več beljakovin',660166],['Jajčni beljaki 500 g',505764],['Piščančje prsi v rezinah 100 g',597526,2],['Lahka mozzarella 125 g',239642],['Rdeča paprika 500 g',659539]]]
+].forEach(([ime,...ideje])=>{const izb=shr.get('kosi',{});let i=(izb[ime]||0)%ideje.length;
+const b=el('div','b ks'),g=el('div','kg'),m=el('button','men','Druga ideja'),s=el('p'),u=el('ul'),c=el('button','','Kopiraj seznam');m.type=c.type='button';s.setAttribute('aria-live','polite');
+m.setAttribute('aria-label','Druga ideja: '+ime);c.setAttribute('aria-label','Kopiraj seznam: '+ime);
+const pok=()=>{const[p,...x]=ideje[i];s.textContent='Ideja '+(i+1)+' od '+ideje.length+(p?' · ~'+p+' g beljakovin skupaj':'');u.replaceChildren(...x.map(x=>{const li=el('li');li.append(povezava([x[0],SP(x[1])]));if(x[2])li.append(' × '+x[2]);return li}));c.textContent='Kopiraj seznam'};
+m.onclick=()=>{i=(i+1)%ideje.length;const z=shr.get('kosi',{});z[ime]=i;shr.set('kosi',z);pok()};
+c.onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(ime+' košarica\n'+ideje[i].slice(1).map(x=>(x[2]||1)+'× '+x[0]).join('\n'))}catch{ok=0}c.textContent=ok?'Kopirano':'Ni uspelo';setTimeout(()=>c.textContent='Kopiraj seznam',1500)};
+g.append(el('h3','',ime),m);b.append(g,s,u,c);pok();$('kos').append(b)});
 [['Tedenski meni','https://www.spar.si/restavracija-interspar/tedenski-meni'],W('Naroči: Citypark','restavracija-interspar-citypark'),W('Naroči: Vič','restavracija-interspar-vic')].forEach(a=>{const x=povezava(a);x.className='cip';x.style.cssText='text-decoration:none;color:inherit';$('inter').append(x)});
 risi();shrani();
 // ob odpiranju ali zapiranju telefona ostane isti obrok na zaslonu
