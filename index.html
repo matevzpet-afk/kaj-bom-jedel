@@ -54,9 +54,9 @@ legend{font-weight:600;margin-bottom:10px}
 .b{background:var(--senca);border-radius:10px;padding:18px}
 .b h3{font:400 21px/1.2 var(--serif);margin-bottom:6px}
 .b p{font-size:15px}
-.fr{display:block;width:100%;text-align:left;border-bottom:1px solid var(--linija);padding:13px 0;min-height:44px}
-.fr i{font:italic 400 19px/1.3 var(--serif);display:block}
-.fr span{font-size:14px;color:var(--siva)}
+dt{font-weight:600;font-size:14px;margin-top:10px;color:var(--zlato)}dd{font-size:15px}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:20px}
+.ks ul{list-style:none;margin:8px 0 12px}.ks li{border-bottom:1px solid var(--linija);font-size:15px}.ks li a{display:inline-block;padding:10px 0;text-underline-offset:3px}.ks button{border:1px solid var(--crnilo);border-radius:99px;min-height:44px;padding:9px 18px;font-weight:600;font-size:15px}
 h3.pod{font-weight:600;font-size:17px;margin:32px 0 6px}
 .sez{list-style:none;columns:2;column-gap:36px;margin-top:8px}
 .sez li{break-inside:avoid;border-bottom:1px solid var(--linija)}
@@ -84,7 +84,7 @@ dialog .dno button{border:1px solid var(--crnilo);border-radius:99px;padding:10p
 <header><div class="w">
 <h1>Kaj bom jedel <em>danes?</em></h1>
 <p>Izberi, kje si in kaj ti paše. Dobiš obrok, ki ga sestaviš, naročiš ali samo pogreješ.</p>
-<nav><a href="#hotel">Hotel in pot</a><a href="#spar">Spar košarica</a><a href="#kovcek">Kovček</a></nav>
+<nav><a href="#hotel">V hotelu</a><a href="#spar">Spar košarice</a><a href="#kovcek">Kovček</a></nav>
 </div></header>
 <main class="w">
 <section id="izbira" style="padding-top:12px">
@@ -96,25 +96,25 @@ dialog .dno button{border:1px solid var(--crnilo);border-radius:99px;padding:10p
 </section>
 
 <section id="hotel">
-<h2>Hotel in pot</h2>
-<div class="dva">
-<div class="b"><h3>Zajtrk na bifeju</h3><p>Najprej jajca in puran ali losos, potem jogurt in sadje, na koncu ena rezina kruha. Brez soka in rogljičkov.</p></div>
-<div class="b"><h3>Poslovno kosilo</h3><p>Riba ali zrezek z žara, zelenjava, ena priloga. Kruh ostane v košari, omaka pride posebej.</p></div>
-<div class="b"><h3>Pozna večerja</h3><p>Omleta, juha in piščanec ali solata z lososom. Če je kuhinja zaprta, Huel z vodo.</p></div>
-<div class="b"><h3>Prvi dan v hotelu</h3><p>V najbližji trgovini kupi vodo, skyr, sadje in puranjo šunko. Prosi za hladilnik v sobi.</p></div>
+<h2>Ko si v hotelu</h2>
+<p style="margin-top:8px">Trije trenutki v dnevu. Pri vsakem si zapomni samo, kaj vzameš in kaj pustiš.</p>
+<div class="tri">
+<div class="b"><h3>Zjutraj na bifeju</h3><dl><dt>Vzemi</dt><dd>3 jajca, puranjo šunko ali losos, navaden jogurt, sadje</dd><dt>Pusti</dt><dd>sok, rogljičke, sladke muslije</dd></dl></div>
+<div class="b"><h3>Čez dan na sestankih</h3><dl><dt>Vzemi</dt><dd>meso ali ribo z žara, zelenjavo, eno prilogo; za vmes Huel ali ploščico iz torbe</dd><dt>Pusti</dt><dd>kruh pred jedjo, piškote ob kavi</dd></dl></div>
+<div class="b"><h3>Zvečer</h3><dl><dt>Vzemi</dt><dd>juho in piščanca, omleto ali solato z lososom, tudi iz sobne strežbe</dd><dt>Pusti</dt><dd>minibar, drugo in tretjo pijačo</dd></dl></div>
 </div>
-<h3 class="pod">Najdi v bližini, kjerkoli si</h3>
+<h3 class="pod">Poišči v bližini, kjerkoli si</h3>
 <div class="cipi" id="blizu"></div>
-<h3 class="pod">Kako naročiš v angleščini</h3>
-<p style="font-size:14px;color:var(--siva)">Pritisni na stavek, da ga kopiraš.</p>
-<div id="fraze"></div>
 </section>
 
 <section id="kovcek"><h2>V kovčku imej vedno</h2><ul class="sez" id="kov"></ul></section>
 
-<section id="spar"><h2>Spar košarica</h2>
-<p style="margin-top:8px">Izdelki, iz katerih sestaviš skoraj vse obroke. Povezava odpre izdelek v spletni trgovini.</p>
-<ul class="sez" id="kos"></ul></section>
+<section id="spar"><h2>Spar košarice</h2>
+<p style="margin-top:8px">Vzemi eno ali dve in obroki za nekaj dni so rešeni. Vsak izdelek se odpre v spletni trgovini, seznam pa lahko kopiraš in pošlješ naprej.</p>
+<div class="dva" id="kos"></div>
+<h3 class="pod">Brez kuhanja: restavracija Interspar</h3>
+<p style="font-size:15px">Piščanec ali puran z žara z zelenjavo, wok ali sestavljena solata.</p>
+<div class="cipi" id="inter" style="margin-top:10px"></div></section>
 
 <p class="opomba">Številke z znakom ~ so ocene, ker jih restavracije ne objavljajo. Pri Perfect Meals, Sparu in Huelu so vzete z njihovih strani decembra 2026; ponudba se lahko spremeni. Perfect Meals: naročilo do nedelje do polnoči, dostava v sredo. Vneseni obroki ostanejo samo v tvojem telefonu.</p>
 </main>
@@ -128,67 +128,114 @@ dialog .dno button{border:1px solid var(--crnilo);border-radius:99px;padding:10p
 const S=q=>'https://online.spar.si/search?name='+encodeURIComponent(q),SP=i=>'https://online.spar.si/p/izdelek-'+i,
 P=s=>[['Perfect Meals','https://perfectmeals.si/izdelek/'+s+'/']],W=(n,s)=>[n,'https://wolt.com/sl/svn/ljubljana/restaurant/'+s],
 G=q=>['Najdi v bližini','https://www.google.com/maps/search/'+encodeURIComponent(q)],
-HB='https://eu.huel.com/products/huel-black-edition',HR='https://eu.huel.com/products/huel-black-edition-ready-to-drink',HH='https://eu.huel.com/products/hot-and-savoury-meal-packs',HP='https://eu.huel.com/products/huel-bar';
+HB='https://eu.huel.com/products/huel-black-edition',HR='https://eu.huel.com/products/huel-black-edition-ready-to-drink',HH='https://eu.huel.com/products/hot-and-savoury-meal-packs',HP='https://eu.huel.com/products/huel-bar',HRA='https://eu.huel.com/products/hot-and-savoury-black-edition-ramen';
 const KJE={doma:'Doma',pisarna:'V pisarni',hotel:'V hotelu',pot:'Na poti'},
-PASE={riz:'Riž',skleda:'Skleda',meso:'Meso in krompir',riba:'Riba',testenine:'Testenine',tekoce:'Nekaj tekočega',sladko:'Nekaj sladkega',roka:'Na roko'},
+PASE={riz:'Riž',skleda:'Skleda',meso:'Meso in krompir',riba:'Riba',testenine:'Testenine',tekoce:'Nekaj tekočega',sladko:'Nekaj sladkega',roka:'To go'},
 OBR={zajtrk:'Zajtrk',glavni:'Kosilo ali večerja',malica:'Malica'};
 // [ime, opis, kcal, beljakovine, ocena?, kje, paše, obrok, način, povezave]
+const A='doma pisarna hotel pot',DP='doma pisarna',DPP='doma pisarna pot';
 const D=[
-['Riž s piščancem in zelenjavo','200 g piščanca, 70 g basmatija, 200 g zelenjave za vok, žlica olja. 15 minut.',650,56,0,'doma','riz skleda','glavni','s',[['Piščanec',S('piščančji file')],['Basmati',S('basmati')],['Zelenjava',S('zelenjava vok')]]],
-['Hitra skleda s tuno','3 male pločevinke tune, 150 g čičerike, mešana solata, žlica olja, rezina kruha. Brez kuhanja.',525,44,0,'doma pisarna hotel','skleda riba','glavni','s',[['Tuna',S('tuna v lastnem soku')],['Čičerika',S('čičerika')],['Solata',S('mešana solata')]]],
-['Losos s krompirjem','180 g lososa in 250 g krompirja v pečico, zraven velika solata.',620,43,0,'doma','riba meso','glavni','s',[['Losos',S('file lososa')],['Solata',S('mešana solata')]]],
-['Testenine s puranom','80 g polnozrnatih testenin, 180 g mletega purana, paradižnikovi pelati.',605,53,0,'doma','testenine','glavni','s',[['Testenine',S('polnozrnate testenine')],['Puran',S('puranji file')]]],
-['Tortilji s piščancem in sirom','2 polnozrnati tortilji, 120 g piščančjih prsi v rezinah, 100 g zrnatega sira, zelenjava.',590,46,0,'doma pisarna','roka','glavni','s',[['Tortilje',S('tortilja polnozrnata')],['Piščančje prsi',S('piščančje prsi narezek')],['Zrnati sir',S('cottage')]]],
-['Omleta z zelenjavo','3 jajca, 150 g beljakov, 80 g piščančjih prsi v rezinah, zelenjava, rezina kruha.',470,53,0,'doma','meso','zajtrk glavni','s',[['Beljaki',S('beljaki')],['Jajca',S('jajca')]]],
-['Gosta juha s piščancem','Pol litra pripravljene zelenjavne juhe, vanjo 150 g piščanca in 100 g čičerike.',450,45,1,'doma','tekoce','glavni','s',[['Juha',S('zelenjavna juha')],['Piščanec',S('piščančji file')]]],
-['Gost sadni napitek','300 ml proteinskega napitka, banana, pest jagodičevja, 30 g ovsenih kosmičev, žlička mandljevega masla. Zmešaj.',510,38,0,'doma','tekoce sladko','zajtrk glavni','s',[['Proteinski napitek',S('proteinski napitek')],['Jagodičevje',S('gozdni sadeži')]]],
+// RIŽ in SKLEDE
+['Riž s piščancem in zelenjavo','200 g piščanca, 70 g basmatija, 200 g zelenjave za vok, žlica olja. 15 minut.',650,56,0,DPP,'riz skleda','glavni','s',[['Piščanec',S('piščančji file')],['Basmati',S('basmati')],['Zelenjava',S('zelenjava vok')]]],
+['Praženi riž z jajci','60 g basmatija, 2 jajci, 150 g beljakov, 100 g piščančjih prsi v rezinah, zelenjava. Vse v eni ponvi.',605,55,0,DPP,'riz','glavni','s',[['Beljaki',S('beljaki')],['Piščančje prsi',S('piščančje prsi narezek')],['Zelenjava',S('zelenjava vok')]]],
+['Goveji trakci z brokolijem in rižem','180 g pustih govejih trakcev, 70 g basmatija, 200 g brokolija, malo sojine omake.',605,50,0,DP,'riz','glavni','s',[['Govedina',S('goveji zrezek')],['Brokoli',S('brokoli')],['Basmati',S('basmati')]]],
+['Mehiška skleda s puranom','180 g mletega purana, 50 g riža, 100 g fižola, pol avokada, paradižnikova salsa.',565,52,0,DPP,'riz skleda','glavni','s',[['Puran',S('puranje mleto')],['Fižol',S('fižol')],['Avokado',S('avokado')]]],
+['Riž z lososom in edamamom','150 g lososa, 60 g riža, 100 g edamama, kumara, sojina omaka.',680,49,0,DP,'riz skleda riba','glavni','s',[['Losos',S('file lososa')],['Edamame',S('edamame')],['Basmati',S('basmati')]]],
+['Hitra skleda s tuno','3 male pločevinke tune, 150 g čičerike, mešana solata, žlica olja, rezina kruha. Brez kuhanja.',525,44,0,A,'skleda riba','glavni','s',[['Tuna',S('tuna v lastnem soku')],['Čičerika',S('čičerika')],['Solata',S('mešana solata')]]],
+// MESO IN KROMPIR
+['Piščanec in krompir iz pečice','200 g piščanca, 300 g krompirja, žlica olja, rožmarin. Oboje na en pekač, 35 minut.',585,54,0,DPP,'meso','glavni','s',[['Piščanec',S('piščančji file')],['Krompir',S('krompir')]]],
+['Goveji zrezek s krompirjem','180 g ramsteka, 250 g kuhanega krompirja, stročji fižol.',560,48,0,DPP,'meso','glavni','s',[['Govedina',S('goveji zrezek')],['Krompir',S('krompir')],['Stročji fižol',S('stročji fižol')]]],
+['Puran s krompirjevo solato','200 g puranjih zrezkov, 250 g krompirja s čebulo, kisom in žlico bučnega olja.',510,53,0,DPP,'meso','glavni','s',[['Puran',S('puranji file')],['Krompir',S('krompir')]]],
+// RIBA
+['Losos s krompirjem','180 g lososa in 250 g krompirja v pečico, zraven velika solata.',620,43,0,'doma','riba','glavni','s',[['Losos',S('file lososa')],['Solata',S('mešana solata')]]],
+['Kruh s skuto in lososom','2 rezini polnozrnatega kruha, 200 g puste skute, 80 g dimljenega lososa.',470,50,0,A,'riba roka','zajtrk glavni','s',[['Skuta',S('pusta skuta')],['Losos',S('losos dimljen')]]],
+// TESTENINE
+['Testenine s puranom','80 g polnozrnatih testenin, 180 g mletega purana, paradižnikovi pelati.',605,53,0,DPP,'testenine','glavni','s',[['Testenine',S('polnozrnate testenine')],['Puran',S('puranje mleto')]]],
+['Testenine s tuno','80 g polnozrnatih testenin, 2 mali pločevinki tune, 100 g zrnatega sira, pelati. Dobre tudi hladne.',540,46,0,DPP,'testenine riba','glavni','s',[['Testenine',S('polnozrnate testenine')],['Tuna',S('tuna v lastnem soku')],['Zrnati sir',S('cottage')]]],
+['Testenine s piščancem in špinačo','80 g polnozrnatih testenin, 170 g piščanca, špinača, žlica parmezana.',540,56,0,DPP,'testenine','glavni','s',[['Testenine',S('polnozrnate testenine')],['Piščanec',S('piščančji file')],['Špinača',S('špinača')]]],
+// TEKOČE IN SLADKO
+['Gosta juha s piščancem','Pol litra pripravljene zelenjavne juhe, vanjo 150 g piščanca in 100 g čičerike.',450,45,1,DP,'tekoce','glavni','s',[['Juha',SP(663229)],['Piščanec',S('piščančji file')]]],
+['Gost sadni napitek','300 ml proteinskega napitka, banana, pest jagodičevja, 30 g ovsenih kosmičev, žlička mandljevega masla. Zmešaj.',510,38,0,DP,'tekoce sladko','zajtrk glavni','s',[['Proteinski napitek',S('proteinski napitek')],['Jagodičevje',S('gozdni sadeži')]]],
+['Kefir s sirotko','Pol litra kefirja, 30 g sirotke, pest jagodičevja. Samo pretreseš.',470,41,0,'doma pisarna hotel','tekoce sladko','zajtrk','s',[['Kefir',S('kefir')],['Sirotka',S('whey')]]],
+['Huel Black in banana','90 g praška z vodo, zraven banana. Pripravljeno v minuti.',505,41,0,A,'tekoce sladko','zajtrk glavni','s',[['Huel Black',HB]]],
+['Ledena kava s Huelom','90 g Huela Black, hladna voda, led in dvojni espresso. Zajtrk in kava v enem.',400,40,0,A,'tekoce sladko','zajtrk','s',[['Huel Black',HB]]],
+['Ovseni napitek iz šejkerja','40 g sirotke in 50 g instant ovsenih kosmičev odmeriš doma, na poti doliješ vodo. Zraven banana.',445,39,0,A,'tekoce sladko','zajtrk glavni','s',[['Sirotka',S('whey')],['Kosmiči',S('ovseni kosmiči')]]],
 ['Skyr z jagodičevjem','450 g skyra natur, 40 g ovsenih kosmičev, pest jagodičevja, 10 mandljev.',490,50,0,'doma pisarna hotel','sladko skleda','zajtrk','s',[['Skyr',S('skyr')],['Kosmiči',S('ovseni kosmiči')],['Mandlji',S('mandlji')]]],
-['Kruh s skuto in lososom','2 rezini polnozrnatega kruha, 200 g puste skute, 80 g dimljenega lososa.',470,50,0,'doma pisarna hotel','riba roka','zajtrk glavni','s',[['Skuta',S('pusta skuta')],['Losos',S('losos dimljen')]]],
-['Huel Black in banana','90 g praška z vodo, zraven banana. Pripravljeno v minuti.',505,41,0,'doma pisarna hotel pot','tekoce sladko','zajtrk glavni','s',[['Huel Black',HB]]],
-['Zajtrk na hotelskem bifeju','Omleta iz 3 jajc, puranja šunka, navaden jogurt, rezina kruha, sadje.',580,40,1,'hotel','meso','zajtrk','s',[]],
+['Proteinska ovsena kaša','50 g ovsenih kosmičev, 30 g sirotke, 200 g skyra. Čez noč v hladilnik ali 3 minute v lonec.',405,49,0,DP,'sladko','zajtrk','s',[['Kosmiči',S('ovseni kosmiči')],['Skyr',S('skyr')],['Sirotka',S('whey')]]],
+['Skutine palačinke','200 g puste skute, 2 jajci, 40 g ovsenih kosmičev, jagodičevje. Zmešaš in spečeš.',480,45,0,'doma','sladko','zajtrk glavni','s',[['Skuta',S('pusta skuta')],['Jagodičevje',S('gozdni sadeži')]]],
+['Omleta z zelenjavo','3 jajca, 150 g beljakov, 80 g piščančjih prsi v rezinah, zelenjava, rezina kruha.',470,53,0,'doma','','zajtrk glavni','s',[['Beljaki',S('beljaki')],['Jajca',S('jajca')]]],
+// TO GO
+['Tortilja v alufoliji: piščanec in sir','2 polnozrnati tortilji, 120 g piščančjih prsi v rezinah, 100 g zrnatega sira, zelenjava. Tesno zaviješ v folijo.',590,46,0,DPP,'roka','glavni','s',[['Tortilje',S('tortilja polnozrnata')],['Piščančje prsi',S('piščančje prsi narezek')],['Zrnati sir',S('cottage')]]],
+['Tortilja v alufoliji: tuna in čičerika','Polnozrnata tortilja, 2 mali pločevinki tune, 50 g čičerike, 100 g zrnatega sira.',440,44,0,DPP,'roka riba','glavni','s',[['Tortilje',S('tortilja polnozrnata')],['Tuna',S('tuna v lastnem soku')],['Čičerika',S('čičerika')]]],
+['Tortilja v alufoliji: omleta','2 jajci in 150 g beljakov spečeš, dodaš 50 g piščančjih prsi in zaviješ. Dobra tudi hladna.',440,44,0,DPP,'roka','zajtrk glavni','s',[['Tortilje',S('tortilja polnozrnata')],['Beljaki',S('beljaki')]]],
+['Škatla brez kuhanja','2 kuhani jajci, 100 g piščančjih prsi v rezinah, 100 g zrnatega sira, paprika, rezina kruha.',450,48,0,A,'roka','zajtrk glavni','s',[['Piščančje prsi',S('piščančje prsi narezek')],['Zrnati sir',S('cottage')]]],
+// HOTELSKI BIFE
+['Zajtrk na hotelskem bifeju','Omleta iz 3 jajc, puranja šunka, navaden jogurt, rezina kruha, sadje.',580,40,1,'hotel','','zajtrk','s',[]],
 ['Bifejska skleda','Navaden jogurt, sadje, oreški, zraven 2 kuhani jajci in puranja šunka.',480,38,1,'hotel','sladko skleda','zajtrk','s',[]],
 ['Dimljeni losos z bifeja','Losos, 2 jajci, zelenjava, rezina polnozrnatega kruha.',450,38,1,'hotel','riba roka','zajtrk','s',[]],
 
-['Poke z dvojnim mesom','Dvojni piščanec ali tuna, pol riža, več zelenjave, omaka posebej.',600,50,1,'doma pisarna hotel pot','skleda riz riba','glavni','n',[W('White Swan','white-swan-poke-bowl'),W('TINK','tink-superfood-cafe'),W('Ondori','ondori'),G('poke bowl')]],
-['Tajski wok ali curry','S piščancem ali govedino, dvojno meso, ena pest riža.',700,50,1,'doma pisarna hotel','riz skleda','glavni','n',[W('On Thai','on-thai'),W('On Thai Šiška','on-thai-siska'),G('thai restaurant')]],
-['Burrito bowl','Piščanec ali govedina, brez kisle smetane in nachosa.',650,45,1,'doma pisarna hotel pot','skleda riz','glavni','n',[W('Chili & Limes','chili-limes'),G('burrito bowl')]],
-['Burger z dvojnim mesom','Solata namesto pomfrija, brez sladke pijače. Enkrat na teden.',800,50,1,'doma pisarna hotel pot','roka meso','glavni','n',[W('Hood Burger Center','hood-burger-center'),W('Hood Burger BTC','hood-burger-btc'),G('burger')]],
-['Zrezek ali piščanec z žara','Krompir ali riž, velika solata, omaka posebej.',650,50,1,'hotel pot','meso','glavni','n',[G('grill restaurant')]],
-['Riba z žara','Dvojna zelenjava, malo krompirja, olje posebej.',550,45,1,'hotel pot','riba','glavni','n',[G('fish restaurant')]],
-['Japonska juha z mesom','Ramen z dodatnim mesom in jajcem; rezance pusti do polovice.',650,40,1,'doma pisarna hotel','tekoce testenine','glavni','n',[W('Ondori','ondori'),G('ramen')]],
-['Testenine v restavraciji','Pol porcije testenin, zraven piščanec ali riba in solata. Brez smetanove omake.',700,42,1,'hotel pot','testenine','glavni','n',[G('italian restaurant')]],
+// NAROČI
+['Biftek na žaru s krompirjem','Približno 200 g mesa, popečen krompir, solata. Omaka posebej, brez štrukljev.',700,50,1,A,'meso','glavni','n',[W('Cool House','restavracija-cool-house'),W('Hiša pod Gradom','hisa-pod-gradom'),W('Gostilna Guliver','gostilna-guliver1'),G('steakhouse')]],
+['Goveja tagliata','Tanko narezana govedina z domačim krompirjem ali na rukoli.',650,48,1,A,'meso','glavni','n',[W('Cool House','restavracija-cool-house'),W('Hiša pod Gradom','hisa-pod-gradom'),W('Gostilna Guliver','gostilna-guliver1'),G('steakhouse')]],
+['Piščanec ali puran z žara','Z zelenjavo z žara; krompir ali riž po želji. Najlažja izbira.',500,50,1,A,'meso','glavni','n',[W('Interspar Citypark','restavracija-interspar-citypark'),W('Interspar Vič','restavracija-interspar-vic'),W('Hiša pod Gradom','hisa-pod-gradom'),G('grill restaurant')]],
+['Telečja pečenka s krompirjem','Klasično domače kosilo. Zraven solata namesto kruha.',750,45,1,DP,'meso','glavni','n',[W('Gostilna Livada','gostilna-livada-lj')]],
+['Piščančji zrezek s šopsko solato','Meso z žara, solata namesto lepinje in kajmaka.',550,50,1,DP,'meso','glavni','n',[W('Baščaršija','bascarsija-ljubljana')]],
+['Bela riba z žara','Brancin, orada ali oslič, zraven zelenjava in malo krompirja.',500,45,1,A,'riba','glavni','n',[W('Vino & Ribe','vino-ribe'),W('Istrski val','istrski-val-1'),W('Gostilna Štorklja','gostilna-storklja'),G('fish restaurant')]],
+['Losos ali tuna z žara','File lososa ali tunin zrezek, priloga po izbiri.',600,45,1,A,'riba','glavni','n',[W('Istrski val','istrski-val-1'),W('Vino & Ribe','vino-ribe'),W('Hiša pod Gradom','hisa-pod-gradom'),G('fish restaurant')]],
+['Poke z dvojnim mesom','Dvojni piščanec ali tuna, pol riža, več zelenjave, omaka posebej.',600,50,1,A,'skleda riz riba','glavni','n',[W('White Swan','white-swan-poke-bowl'),W('TINK','tink-superfood-cafe'),W('Ondori','ondori'),G('poke bowl')]],
 ['Sashimi in riž','10–12 kosov surove ribe, skodelica riža, miso juha.',550,42,1,'hotel pot','riba riz','glavni','n',[G('sushi')]],
-['Juha in piščančja solata','Bistra ali zelenjavna juha, nato solata s piščancem. Dobiš skoraj v vsakem hotelu.',500,42,1,'hotel','tekoce skleda','glavni','n',[]],
+['Piščanec z rižem in zelenjavo','File na žaru, riž, popečena zelenjava.',600,48,1,A,'riz','glavni','n',[W('Kurji tat','restavracija-kurji-tat'),W('Gostilna Štorklja','gostilna-storklja'),W('Gostilna Guliver','gostilna-guliver1'),G('grilled chicken')]],
+['Tajski wok ali curry','S piščancem ali govedino, dvojno meso, ena pest riža.',700,50,1,A,'riz skleda','glavni','n',[W('On Thai','on-thai'),W('On Thai Šiška','on-thai-siska'),W('On Thai Rudnik','on-thai-rudnik'),G('thai restaurant')]],
+['Burrito bowl','Piščanec, brez kisle smetane in nachosa.',650,45,1,A,'skleda riz','glavni','n',[W('Chili & Limes','chili-limes'),G('burrito bowl')]],
+['Skleda z govedino, rižem in kvinojo','Goveje rezinice, riž, kvinoja, zelenjava. Prosi za več mesa.',600,42,1,DP,'skleda riz','glavni','n',[W('Gostilna Štorklja','gostilna-storklja'),W('Green & Protein','green-protein-1')]],
+['Ramen z dodatnim mesom','Dodaj jajce, rezance pusti do polovice.',650,40,1,A,'tekoce testenine','glavni','n',[W('Ondori','ondori'),G('ramen')]],
+['Juha in piščanec z žara','Goveja ali zelenjavna juha, nato piščanec z zelenjavo.',550,48,1,A,'tekoce','glavni','n',[W('Kurji tat','restavracija-kurji-tat'),G('restaurant')]],
+['Vietnamska juha phở','Z govedino ali piščancem; prosi za dodatno meso in pojej polovico rezancev.',500,38,1,A,'tekoce','glavni','n',[W('Dobro jutro, Vietnam','dobro-jutro-vietnam-lj'),W('Basa','basa-vietnamese-cuisine'),G('pho')]],
+['Testenine v restavraciji','Pol porcije testenin, zraven piščanec ali riba in solata. Brez smetanove omake.',700,42,1,A,'testenine','glavni','n',[G('italian restaurant')]],
+['Njoki s piščancem','Z jurčki. Pojej meso in dve tretjini njokov, zraven solata.',750,40,1,A,'testenine','glavni','n',[W('Gostilna Livada','gostilna-livada-lj'),G('italian restaurant')]],
+['Wrap s piščancem z žara','Izberi različico z žara in ne z ocvrtim piščancem. Brez pomfrija.',550,40,1,A,'roka','glavni','n',[W('Skleda','skleda'),W('Super Wrap','super-wrap'),G('chicken wrap')]],
+['Sendvič z govedino','Roastbeef ali minutni zrezek angus, zraven solata.',600,40,1,A,'roka','glavni','n',[W('Kodila','bistro-kodila-meet-meat-eat-market'),G('sandwich shop')]],
+['Burger z dvojnim mesom','Za razvajanje, enkrat na teden. Solata namesto pomfrija, brez sladke pijače.',800,50,1,A,'roka','glavni','n',[W('Hood Burger Center','hood-burger-center'),W('Hood Burger BTC','hood-burger-btc'),G('burger')]],
 
-['Fitnes piščanec XL','Piščanec, riž, brokoli.',530,71,0,'doma pisarna','riz','glavni','p',P('fitnes-piscanec-xl')],
-['BBQ piščanec XL','Piščanec, integralni riž, paprika, bučke.',565,70,0,'doma pisarna','riz','glavni','p',P('bbq-piscanec-xl')],
-['Piščančji trakci XL','Piščanec, riž, paprika, por.',619,71,0,'doma pisarna','riz skleda','glavni','p',P('piscancji-trakci-xl')],
-['Curry z gamberi XL','Gamberi, kokosovo mleko, basmati, edamame. Vsebuje arašide.',514,47,0,'doma pisarna','riz skleda riba','glavni','p',P('curry-z-gamberi-xl')],
-['Goveje stegno s krompirjem XL','Govedina in pečen krompir.',570,60,0,'doma pisarna','meso','glavni','p',P('goveje-stegno-s-pecenim-krompirjem-xl')],
-['Puran na žaru XL','Puran, krompir, brokoli. Najlažji med velikimi.',403,63,0,'doma pisarna','meso','glavni','p',P('puran-na-zaru-xl')],
-['Piščanec z bučnim pirejem','Piščanec, bučni pire, pečena zelenjava.',505,75,0,'doma pisarna','meso','glavni','p',P('piscanec-z-bucnim-pirejem-in-peceno-zelenjavo')],
-['Losos z rižem XL','Losos, integralni riž, stročji fižol.',560,44,0,'doma pisarna','riba riz','glavni','p',P('losos-s-strocjim-fizolom-in-integralnim-rizem-xl')],
-['Losos z ajdovo kašo','Losos in ajdova kaša.',590,45,0,'doma pisarna','riba','glavni','p',P('filelososa-ajdova')],
-['Toskanski piščanec XL','Piščanec, polnozrnati peresniki, bučke.',475,55,0,'doma pisarna','testenine','glavni','p',P('toskanski-piscanec-xl')],
-['Puranji bolognese XL','Puran, polnozrnate testenine, paradižnik.',667,52,0,'doma pisarna','testenine','glavni','p',P('puranji-bolognese-xl')],
-['Goveja tortilja','Dobra topla ali hladna, zato gre tudi s tabo.',482,36,0,'doma pisarna pot','roka','glavni','p',P('goveja-tortilija')],
-['Piščančja tortilja','Piščanec, koruza, fižol, mocarela.',462,31,0,'doma pisarna pot','roka','glavni','p',P('piscancja-tortilija')],
-['Palačinke s sirotko','Banana, jajca, kosmiči, gozdni sadeži.',377,28,0,'doma pisarna','sladko','zajtrk malica','p',P('whey-palacinke')],
-['Huel Hot & Savoury','Topel obrok, preliješ z vrelo vodo iz sobnega grelnika. Dodaj proteinski napitek.',400,25,0,'pisarna hotel','testenine riz skleda','glavni','p',[['Huel',HH]]],
-['Huel Black v plastenki','Pripravljen za pitje, brez šejkerja.',400,35,0,'pisarna hotel pot','tekoce sladko','zajtrk glavni','p',[['Huel',HR]]],
-['Sendvič s piščancem ali tuno','Polnozrnat, brez majoneze. Zraven proteinski napitek.',600,50,1,'pisarna pot','roka','glavni','p',[['Spar To Go',S('sendvič')],G('supermarket')]],
-['Trgovinska skleda','Solata ali kuhan riž iz trgovine, zraven pakiran piščanec in skyr.',550,48,1,'hotel pot','skleda riz meso','glavni','p',[G('supermarket')]],
-['Testeninska solata s tuno','Izberi najmanjšo, dodaj še pločevinko tune ali proteinski napitek.',600,42,1,'pot pisarna','testenine riba','glavni','p',[['Tuna',S('tuna v lastnem soku')],G('supermarket')]],
+// PRIPRAVLJENO
+['Fitnes piščanec XL','Piščanec, riž, brokoli.',530,71,0,DP,'riz','glavni','p',P('fitnes-piscanec-xl')],
+['BBQ piščanec XL','Piščanec, integralni riž, paprika, bučke.',565,70,0,DP,'riz skleda','glavni','p',P('bbq-piscanec-xl')],
+['Piščančji trakci XL','Piščanec, riž, paprika, por.',619,71,0,DP,'riz skleda','glavni','p',P('piscancji-trakci-xl')],
+['Curry z gamberi XL','Gamberi, kokosovo mleko, basmati, edamame. Vsebuje arašide.',514,47,0,DP,'riz skleda riba','glavni','p',P('curry-z-gamberi-xl')],
+['Goveje stegno s krompirjem XL','Govedina in pečen krompir.',570,60,0,DP,'meso','glavni','p',P('goveje-stegno-s-pecenim-krompirjem-xl')],
+['Puran na žaru XL','Puran, krompir, brokoli. Najlažji med velikimi.',403,63,0,DP,'meso','glavni','p',P('puran-na-zaru-xl')],
+['Piščanec z bučnim pirejem','Piščanec, bučni pire, pečena zelenjava.',505,75,0,DP,'meso','glavni','p',P('piscanec-z-bucnim-pirejem-in-peceno-zelenjavo')],
+['Losos z rižem XL','Losos, integralni riž, stročji fižol.',560,44,0,DP,'riba riz','glavni','p',P('losos-s-strocjim-fizolom-in-integralnim-rizem-xl')],
+['Losos z ajdovo kašo','Losos in ajdova kaša.',590,45,0,DP,'riba','glavni','p',P('filelososa-ajdova')],
+['Toskanski piščanec XL','Piščanec, polnozrnati peresniki, bučke.',475,55,0,DP,'testenine','glavni','p',P('toskanski-piscanec-xl')],
+['Puranji bolognese XL','Puran, polnozrnate testenine, paradižnik.',667,52,0,DP,'testenine','glavni','p',P('puranji-bolognese-xl')],
+['Goveja tortilja','Dobra topla ali hladna, zato gre tudi s tabo.',482,36,0,DPP,'roka','glavni','p',P('goveja-tortilija')],
+['Piščančja tortilja','Piščanec, koruza, fižol, mocarela.',462,31,0,DPP,'roka','glavni','p',P('piscancja-tortilija')],
+['Palačinke s sirotko','Banana, jajca, kosmiči, gozdni sadeži.',377,28,0,DP,'sladko','zajtrk malica','p',P('whey-palacinke')],
+['Huel ramen','Samo zaliješ z vrelo vodo iz sobnega grelnika, pisarne ali z bencinske.',360,40,0,A,'testenine tekoce','glavni','p',[['Huel',HRA]]],
+['Huel Hot & Savoury','Topel obrok, zaliješ z vrelo vodo. Dodaj proteinski napitek.',400,25,0,A,'testenine riz skleda','glavni','p',[['Huel',HH]]],
+['Huel Black v plastenki','Pripravljen za pitje, brez šejkerja.',400,35,0,A,'tekoce sladko','zajtrk glavni','p',[['Huel',HR]]],
+['Pečen piščanec iz trgovine','Polovica brez kože, zraven krompir ali riž in solata.',650,55,1,A,'meso riz','glavni','p',[W('Interspar Citypark','restavracija-interspar-citypark'),G('supermarket')]],
+['Narezek z delikatese','150 g puranjih prsi ali hladne govedine, mala krompirjeva solata, paradižnik.',500,40,1,A,'meso','glavni','p',[G('supermarket')]],
+['Trgovinska skleda','Solata ali kuhan riž iz trgovine, zraven pakiran piščanec in skyr.',550,48,1,'pisarna hotel pot','skleda riz meso','glavni','p',[G('supermarket')]],
+['Suši iz trgovine','Škatla sušija z lososom, zraven skyr ali proteinski napitek.',600,40,1,'pisarna hotel pot','riba riz skleda','glavni','p',[G('supermarket')]],
+['Solata s piščancem','Velika pakirana solata, preliv posebej, zraven še pakiran piščanec.',450,40,1,'pisarna hotel pot','skleda roka','glavni','p',[G('supermarket')]],
+['Sendvič s piščancem ali tuno','Polnozrnat, brez majoneze. Zraven proteinski napitek.',600,50,1,'pisarna hotel pot','roka','glavni','p',[['Spar To Go',S('sendvič')],G('supermarket')]],
+['Dimljeni losos in kruh','100 g dimljenega lososa, polnozrnata štručka, zrnati sir.',480,40,1,'pisarna hotel pot','riba roka','zajtrk glavni','p',[['Losos',S('losos dimljen')],G('supermarket')]],
+['Testeninska solata s tuno','Izberi najmanjšo, dodaj še pločevinko tune ali proteinski napitek.',600,42,1,'pisarna hotel pot','testenine riba','glavni','p',[['Tuna',S('tuna v lastnem soku')],G('supermarket')]],
+['Kefir in proteinska ploščica','Pol litra kefirja in ploščica 45 g. Rešitev, ko ni časa.',495,27,0,A,'tekoce sladko','zajtrk malica','p',[['Kefir',S('kefir')],['Ploščica',SP(619515)]]],
 
-['Proteinski napitek','Spar High Protein, 330 ml. Hladilnika do odprtja ne potrebuje.',215,36,0,'doma pisarna hotel pot','tekoce sladko','malica','p',[['Spar',SP(652998)]]],
-['Dva lončka skyra','2 × 140 g, naravni ali sadni.',145,27,0,'doma pisarna hotel pot','sladko roka','malica','p',[['Skyr',SP(659468)]]],
+// MALICE
+['Proteinski napitek','Spar High Protein, 330 ml. Hladilnika do odprtja ne potrebuje.',215,36,0,A,'tekoce sladko','malica','p',[['Spar',SP(652998)]]],
+['Dva lončka skyra','2 × 140 g, naravni ali sadni.',145,27,0,A,'sladko roka','malica','p',[['Skyr',SP(659468)]]],
 ['Proteinski puding in jabolko','200 g pudinga, vanilija ali čokolada.',240,20,0,'doma pisarna hotel','sladko','malica','p',[['Čokolada',SP(652726)],['Vanilija',SP(652725)]]],
-['Sušeno goveje meso in mandarina','80 g narezka. Slano, sitno, brez kuhanja.',200,31,0,'doma pisarna hotel pot','meso roka','malica','p',[['Spar Premium',SP(394684)]]],
-['Huel ploščica','Za torbo, ko ni nič drugega.',210,15,1,'pisarna hotel pot','roka sladko','malica','p',[['Huel',HP]]],
-['Dimljeni losos in kumare','80 g lososa, kumara, žlica zrnatega sira.',165,19,0,'doma hotel','riba','malica','s',[['Losos',SP(426910)]]],
+['Sušeno goveje meso in mandarina','80 g narezka. Slano, sitno, brez kuhanja.',200,31,0,A,'roka','malica','p',[['Spar Premium',SP(394684)]]],
+['Huel ploščica','Za torbo, ko ni nič drugega.',210,15,1,A,'roka sladko','malica','p',[['Huel',HP]]],
+['Dimljeni losos in kumare','80 g lososa, kumara, žlica zrnatega sira.',165,19,0,'doma','riba','malica','s',[['Losos',SP(426910)]]],
 ['Edamame','150 g mladih sojinih zrn, 5 minut v vrelo vodo, sol.',230,21,0,'doma','skleda','malica','s',[['Edamame',SP(608261)]]]
 ].map((d,i)=>({i,t:d[0],o:d[1],k:d[2],p:d[3],e:d[4],kje:d[5].split(' '),pase:d[6].split(' '),obr:d[7].split(' '),n:d[8],l:d[9]}));
 const N={s:['Sestavi',''],n:['Naroči','restavracija ali dostava'],p:['Pripravljeno','pogreješ ali samo odpreš']};
+const NS={doma:'',pisarna:'doma pripraviš, v pisarni poješ',hotel:'brez kuhinje',pot:'doma pripraviš, vzameš s sabo v hladilni torbi'};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const shr={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const st={kje:shr.get('kje','doma'),pase:'',obrok:''};
@@ -201,7 +248,7 @@ function karta(d){const k=el('article','k');k.id='j'+d.i;k.append(el('h4','',d.t
 function obrokov(n){const m=n%100;return m===1?'obrok':m===2?'obroka':m===3||m===4?'obroki':'obrokov'}
 function risi(){cipi('kje',KJE);cipi('pase',PASE,'Vseeno');cipi('obrok',OBR,'Vsi');const h=hit(),r=$('rez');r.replaceChildren();$('stevec').textContent=h.length+' '+obrokov(h.length)+' zate';$('izberi').hidden=!h.length;
 if(!h.length){const p=el('p','prazno','Za to kombinacijo nimam predloga. ');const b=el('button','','Pokaži vse za ta kraj');b.style.textDecoration='underline';b.onclick=()=>{st.pase='';st.obrok='';risi()};p.append(b);r.append(p)}
-for(const n of(st.kje==='doma'?'spn':st.kje==='pisarna'?'pns':st.kje==='hotel'?'nsp':'pns')){const x=h.filter(d=>d.n===n);if(!x.length)continue;const s=el('div','skup'),t=el('h3','',N[n][0]);if(N[n][1])t.append(el('span','',' · '+N[n][1]));const m=el('div','mreza');x.forEach(d=>m.append(karta(d)));s.append(t,m);r.append(s)}}
+for(const n of(st.kje==='doma'?'spn':st.kje==='pisarna'?'pns':st.kje==='hotel'?'nsp':'pns')){const x=h.filter(d=>d.n===n);if(!x.length)continue;const s=el('div','skup'),t=el('h3','',N[n][0]);const pod=n==='s'?NS[st.kje]:N[n][1];if(pod)t.append(el('span','',' · '+pod));const m=el('div','mreza');x.forEach(d=>m.append(karta(d)));s.append(t,m);r.append(s)}}
 let zad=-1;$('izberi').onclick=()=>{let h=hit();if(h.length>1)h=h.filter(d=>d.i!==zad);const d=h[Math.floor(Math.random()*h.length)];zad=d.i;document.querySelectorAll('.izbran').forEach(e=>e.classList.remove('izbran'));const e=$('j'+d.i);e.classList.add('izbran');e.scrollIntoView({block:'center'})};
 const CK=2000,CP=160;
 function dodaj(d){if(dan.d!==danes())dan={d:danes(),x:[]};dan.x.push([d.t,d.k,d.p]);shrani()}
@@ -211,9 +258,15 @@ $('mp').lastChild.style.setProperty('--d',Math.min(100,p/CP*100)+'%');$('mk').la
 const l=$('dl');l.replaceChildren();if(!dan.x.length)l.append(el('li','','Danes še ni vnosov. Pri obroku pritisni »Dodaj v moj dan«.'));dan.x.forEach((x,i)=>{const li=el('li');li.append(el('span','',x[0]+' · '+x[2]+' g · '+x[1]+' kcal'));const b=el('button','','Odstrani');b.onclick=()=>{dan.x.splice(i,1);shrani()};li.append(b);l.append(li)})}
 $('odpri').onclick=()=>$('dlg').showModal();$('zapri').onclick=()=>$('dlg').close();$('pocisti').onclick=()=>{dan.x=[];shrani()};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 [['Poke','poke bowl'],['Žar','grill restaurant'],['Riba','fish restaurant'],['Suši','sushi'],['Zdrava hrana','healthy food'],['Trgovina','supermarket'],['Fitnes','gym']].forEach(a=>{const x=povezava([a[0],G(a[1])[1]]);x.className='cip';x.style.cssText='text-decoration:none;color:inherit';$('blizu').append(x)});
-[['Could I have extra vegetables instead of the fries?','Zelenjava namesto pomfrija.'],['Sauce on the side, please.','Omaka posebej.'],['Could I get a double portion of chicken?','Dvojna porcija piščanca.'],['A three-egg omelette with vegetables, please.','Omleta iz treh jajc z zelenjavo.'],['Is the fish grilled or fried? I would like it grilled.','Riba naj bo z žara, ne ocvrta.'],['Could I have a fridge in my room, please?','Prošnja za hladilnik v sobi.']].forEach(f=>{const b=el('button','fr');b.type='button';const s=el('span','',f[1]);b.append(el('i','',f[0]),s);b.onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(f[0])}catch{ok=0}s.textContent=ok?'Kopirano.':'Kopiranje ni uspelo, stavek označi ročno.';setTimeout(()=>s.textContent=f[1],1500)};$('fraze').append(b)});
 const kv=shr.get('kov',{});['Huel Black, 1 vrečka po 90 g na dan','Šejker','Proteinske ploščice, 2 na dan','Kreatin in vitamin D v škatlici po dnevih','Elastika za trening v sobi','Steklenica za vodo'].forEach((t,i)=>{const li=el('li'),l=el('label'),c=el('input');c.type='checkbox';c.checked=!!kv[i];c.onchange=()=>{kv[i]=c.checked;shr.set('kov',kv)};l.append(c,t);li.append(l);$('kov').append(li)});
-[['Skyr natur, 450 g',661082,'43 g'],['Skyr v lončkih, 2 × 140 g',659468,'27 g'],['Proteinski napitek, 330 ml',652998,'36 g'],['Proteinski puding, 200 g',652726,'20 g'],['Pusta skuta, 500 g',259841,'65 g'],['Jajčni beljaki, 500 g',505764,'49 g'],['Piščančje prsi v rezinah, 250 g',587025,'45 g'],['Sušeno goveje stegno, 80 g',394684,'31 g'],['Dimljeni losos, 80 g',426910,'16 g'],['Tuna v lastnem soku, 3 × 65 g',587420,'31 g'],['Piščančji file, 500 g',571608,''],['Riž basmati, 1 kg',467614,''],['Zelenjava za vok, 330 g',640990,''],['Mešana solata, 150 g',438819,''],['Polnozrnate tortilje',514244,''],['Ovseni kosmiči, 500 g',654950,''],['Gozdni sadeži, 250 g',639625,''],['Mandlji, 200 g',200482,'']].forEach(a=>{const li=el('li'),r=el('div','r');r.append(povezava([a[0],SP(a[1])]),el('span','',a[2]?a[2]+' beljakovin':''));li.append(r);$('kos').append(li)});
+[['Mlečna',316,[['Skyr natur 450 g',661082,2],['Pusta skuta 500 g',259841],['Proteinski napitek 330 ml',652998,3],['Proteinski puding 200 g',652726,2],['Kefir 500 ml',543857]]],
+['Mesna',285,[['Piščančji file 500 g',571608],['Puranji zrezki 400 g',548455],['Piščančje prsi v rezinah 250 g',587025],['Sušeno goveje stegno 80 g',394684]]],
+['Ribja',100,[['Divji losos, file 250 g',588062],['Tuna v lastnem soku 3 × 65 g',587420],['Dimljeni losos 80 g',426910],['Edamame 300 g',608261]]],
+['To go',0,[['Polnozrnate tortilje',514244],['Piščančje prsi v rezinah 100 g',597526,2],['Zrnati sir 250 g',548511],['Proteinska ploščica 45 g',619515,3],['Proteinski napitek 330 ml',652998,3]]],
+['Priloge in zelenjava',0,[['Riž basmati 1 kg',467614],['Polnozrnate testenine 500 g',482348],['Kvinoja 500 g',591397],['Čičerika 380 g',658869],['Zelenjava za vok 330 g',640990],['Mešana solata 150 g',438819]]],
+['Za zajtrk',0,[['Ovseni kosmiči 500 g',654950],['Gozdni sadeži 250 g',639625],['Mandlji 200 g',200482],['Jajca proste reje, 6 kosov',532590],['Jajčni beljaki 500 g',505764]]]
+].forEach(k=>{const b=el('div','b ks');b.append(el('h3','',k[0]));if(k[1])b.append(el('p','','~'+k[1]+' g beljakovin skupaj'));const u=el('ul');k[2].forEach(x=>{const li=el('li');li.append(povezava([x[0],SP(x[1])]));if(x[2])li.append(' × '+x[2]);u.append(li)});const c=el('button','','Kopiraj seznam');c.type='button';c.setAttribute('aria-label','Kopiraj seznam: '+k[0]);c.onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(k[0]+' košarica\n'+k[2].map(x=>(x[2]||1)+'× '+x[0]).join('\n'))}catch{ok=0}c.textContent=ok?'Kopirano':'Ni uspelo';setTimeout(()=>c.textContent='Kopiraj seznam',1500)};b.append(u,c);$('kos').append(b)});
+[['Tedenski meni','https://www.spar.si/restavracija-interspar/tedenski-meni'],W('Naroči: Citypark','restavracija-interspar-citypark'),W('Naroči: Vič','restavracija-interspar-vic')].forEach(a=>{const x=povezava(a);x.className='cip';x.style.cssText='text-decoration:none;color:inherit';$('inter').append(x)});
 risi();shrani();
 </script>
 </body>
