@@ -206,7 +206,7 @@ let zad=-1;$('izberi').onclick=()=>{let h=hit();if(h.length>1)h=h.filter(d=>d.i!
 const CK=2000,CP=160;
 function dodaj(d){if(dan.d!==danes())dan={d:danes(),x:[]};dan.x.push([d.t,d.k,d.p]);shrani()}
 function shrani(){shr.set('dan',dan);const k=dan.x.reduce((a,x)=>a+x[1],0),p=dan.x.reduce((a,x)=>a+x[2],0);
-$('mp').firstChild.textContent=p+' / '+CP+' g beljakovin';$('mk').firstChild.textContent=k+' / '+CK+' kcal';
+$('mp').firstChild.textContent=p+' / '+CP+' g belj.';$('mk').firstChild.textContent=k+' / '+CK+' kcal';
 $('mp').lastChild.style.setProperty('--d',Math.min(100,p/CP*100)+'%');$('mk').lastChild.style.setProperty('--d',Math.min(100,k/CK*100)+'%');
 const l=$('dl');l.replaceChildren();if(!dan.x.length)l.append(el('li','','Danes še ni vnosov. Pri obroku pritisni »Dodaj v moj dan«.'));dan.x.forEach((x,i)=>{const li=el('li');li.append(el('span','',x[0]+' · '+x[2]+' g · '+x[1]+' kcal'));const b=el('button','','Odstrani');b.onclick=()=>{dan.x.splice(i,1);shrani()};li.append(b);l.append(li)})}
 $('odpri').onclick=()=>$('dlg').showModal();$('zapri').onclick=()=>$('dlg').close();$('pocisti').onclick=()=>{dan.x=[];shrani()};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
